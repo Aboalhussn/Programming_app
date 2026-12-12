@@ -481,7 +481,69 @@ const fixOne = (s) =>
   typeof s === 'string' && (s.includes('#') || s.includes('.NET'))
     ? s.replace(/([A-Za-z])#(?!\u200E)/g, '$1#' + LRM).replace(/(^|[^\w\u200E.])\.NET/g, '$1' + LRM + '.NET')
     : s;
-const bidiFix = (v) => (Array.isArray(v) ? v.map(fixOne) : fixOne(v));
+// Code fragments inside Arabic sentences (exit(), list(range(2, 10, 3)), *args, @property, -7 // 2, .py,
+// ?q=python …) get their neutral characters (brackets, operators, dots) pulled into the RTL flow, so
+// "list(range(2, 10, 3))" shows as "((list(range(2, 10, 3". Each Latin/code run is wrapped in a
+// left-to-right isolate (LRI … PDI, invisible). Sentence punctuation and brackets that belong to the
+// surrounding Arabic text stay outside the isolate.
+const LRI = '⁦';
+const PDI = '⁩';
+// Arabic/Hebrew letters, RLM and the arrows Arabic text uses as RTL separators (a ← b) end a run
+const RTL_CH = '֐-ࣿיִ-﷿ﹰ-﻿‏←→';
+const HAS_RTL = /[֐-ࣿיִ-﷿ﹰ-﻿]/;
+const LATIN_RUN = new RegExp('[^' + RTL_CH + '⁦-⁩]+', 'g');
+const OPEN = { '(': ')', '[': ']', '{': '}' };
+const CLOSE = { ')': '(', ']': '[', '}': '{' };
+function wrapPiece(piece) {
+  let [, pre, core, post] = piece.match(/^(\s*)([\s\S]*?)(\s*)$/);
+  for (let guard = 0; guard < 12 && core; guard++) {
+    let m;
+    if ((m = core.match(/^(?:[.,;:!?]+|[—–-])(?:\s+|$)/))) {
+      pre += m[0]; core = core.slice(m[0].length); // ": setCount(...)", ". SELECT" — prose punctuation
+    } else if ((m = core.match(/(?:\s+[—–-]|[.,;!?‎])$/)) && !/\.\.\.$/.test(core)) {
+      post = m[0] + post; core = core.slice(0, -m[0].length); // sentence end / dash after the run
+    } else if (core.endsWith(':') && !/^(?:if|elif|else|for|while|def|class|with|try|except|finally|case|match|async)\b.*[\s(]/.test(core)) {
+      post = ':' + post; core = core.slice(0, -1); // "SQL:", "(Hick):" — prose colon (keep it on Python headers like "def f():")
+    } else if (core[0] === '"' && (core.split('"').length - 1) % 2) {
+      pre += '"'; core = core.slice(1);
+    } else if (core.endsWith('"') && (core.split('"').length - 1) % 2) {
+      post = '"' + post; core = core.slice(0, -1);
+    } else break;
+    const ws = core.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    pre += ws[1]; core = ws[2]; post = ws[3] + post;
+  }
+  // plain words / numbers are already fine; a stray quote means we can't tell what belongs together
+  if (!/[A-Za-z0-9]/.test(core) || /^[A-Za-z0-9]+(?: [A-Za-z0-9]+)*$/.test(core) || (core.split('"').length - 1) % 2) return pre + core + post;
+  return pre + LRI + core + PDI + post;
+}
+function isolateRun(seg) {
+  if (!/[A-Za-z0-9]/.test(seg) || /_{3,}/.test(seg)) return seg;
+  // brackets without a partner inside the run belong to the surrounding Arabic, e.g. "(indentation، …)":
+  // keep them outside and isolate the pieces between them
+  const stack = [];
+  const lone = new Set();
+  [...seg].forEach((c, i) => {
+    if (OPEN[c]) stack.push(i);
+    else if (CLOSE[c]) {
+      if (stack.length && seg[stack[stack.length - 1]] === CLOSE[c]) stack.pop();
+      else lone.add(i);
+    }
+  });
+  stack.forEach((i) => lone.add(i));
+  let out = '';
+  let buf = '';
+  [...seg].forEach((c, i) => {
+    if (lone.has(i)) {
+      out += wrapPiece(buf) + c;
+      buf = '';
+    } else buf += c;
+  });
+  return out + wrapPiece(buf);
+}
+const isolateCode = (s) => (typeof s === 'string' && HAS_RTL.test(s) ? s.replace(LATIN_RUN, isolateRun) : s);
+const fixAr = (s) => isolateCode(fixOne(s));
+const bidiFix = (v) => (Array.isArray(v) ? v.map(fixAr) : fixAr(v));
+export const _bidiTest = fixAr; // used by scripts/tests only
 
 export function makeT(lang) {
   const dict = STRINGS[lang] || en;

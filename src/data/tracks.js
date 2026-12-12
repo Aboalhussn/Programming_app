@@ -4,6 +4,8 @@ import { UIUX } from './uiux.js';
 import { REACT } from './react.js';
 import { JSTS } from './jsts.js';
 import { CSHARP } from './csharp.js';
+import { PYTHON } from './python.js';
+import { SQL } from './sql.js';
 
 // Active languages first (selectable), then the "Soon" ones.
 export const LANGUAGES = [
@@ -13,19 +15,19 @@ export const LANGUAGES = [
     desc: { en: 'Modern JavaScript and type-safe TypeScript', ar: 'JavaScript الحديثة و TypeScript الآمنة الأنواع' } },
   { id: 'csharp', name: 'C# / ASP.NET', status: 'active', color: '#512BD4', icon: 'Hash',
     desc: { en: 'C#, .NET and ASP.NET Core web APIs', ar: 'لغة C# و .NET وواجهات ASP.NET Core' } },
+  { id: 'python', name: 'Python', nameAr: 'بايثون', status: 'active', color: '#3776AB', icon: 'Terminal',
+    desc: { en: 'Python basics, Flask and automation', ar: 'أساسيات بايثون و Flask والأتمتة' } },
+  { id: 'sql', name: 'SQL', status: 'active', color: '#F29111', icon: 'Database',
+    desc: { en: 'Queries, joins, indexes and database design', ar: 'الاستعلامات والربط والفهارس وتصميم قواعد البيانات' } },
   { id: 'vue', name: 'Vue.js', status: 'soon', color: '#42B883', icon: 'Triangle',
     desc: { en: 'Vue 3, Composition API and Nuxt', ar: 'Vue 3 وواجهة Composition API و Nuxt' } },
-  { id: 'python', name: 'Python', nameAr: 'بايثون', status: 'soon', color: '#3776AB', icon: 'Terminal',
-    desc: { en: 'Python basics, Flask and automation', ar: 'أساسيات بايثون و Flask والأتمتة' } },
   { id: 'flutter', name: 'Flutter (Dart)', status: 'soon', color: '#02569B', icon: 'Feather',
     desc: { en: 'Cross-platform mobile apps with Dart', ar: 'تطبيقات هاتف متعددة المنصات بلغة Dart' } },
-  { id: 'sql', name: 'SQL', status: 'soon', color: '#F29111', icon: 'Database',
-    desc: { en: 'Queries, joins, indexes and database design', ar: 'الاستعلامات والربط والفهارس وتصميم قواعد البيانات' } },
 ];
 // `name` stays a plain string (data contract); `nameAr` is set only where the Arabic name differs.
 // Helper for UIs that want a localized name:
 export const langName = (l, lang) => (lang === 'ar' && l.nameAr) || l.name;
 
-export const TRACKS = { uiux: UIUX, react: REACT, jsts: JSTS, csharp: CSHARP };
+export const TRACKS = { uiux: UIUX, react: REACT, jsts: JSTS, csharp: CSHARP, python: PYTHON, sql: SQL };
 
-export { UIUX, REACT, JSTS, CSHARP };
+export { UIUX, REACT, JSTS, CSHARP, PYTHON, SQL };

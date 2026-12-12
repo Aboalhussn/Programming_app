@@ -1824,12 +1824,16 @@ html[lang='ar'] .point p {
 .tk-k {
   color: #c792ea;
 }
+/* strings/comments may hold Arabic: isolate them so the RTL run can't reorder the code around it
+   (e.g. print("مرحبا"[::-1]) rendering as print("[1-::]"مرحبا)) */
 .tk-s {
   color: #a5e3a1;
+  unicode-bidi: isolate;
 }
 .tk-c {
   color: #7083b5;
   font-style: italic;
+  unicode-bidi: isolate;
 }
 .tk-t {
   color: #7fd0ff;

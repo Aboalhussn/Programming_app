@@ -94,7 +94,7 @@ function MCQ({ q, answer, setAnswer, locked }) {
         return (
           <button key={k} role="radio" aria-checked={answer === k} disabled={locked} className={'opt' + (answer === k ? ' sel' : '') + state} onClick={() => setAnswer(k)}>
             <span className="opt-k">{String.fromCharCode(65 + k)}</span>
-            <span className={'opt-t' + (neutral ? ' mono-ish' : '')} dir={neutral ? 'auto' : undefined}>
+            <span className={'opt-t' + (neutral ? ' mono-ish' : '')} dir={neutral || !/[\u0600-\u06FF]/.test(o) ? 'auto' : undefined}>
               {o}
             </span>
           </button>

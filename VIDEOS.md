@@ -129,3 +129,72 @@ Source file: `src/data/videos2.js` (`VIDEOS2`).
 - **cs6/cs7:** both Julio Casal full courses are used: the .NET 10 one for fundamentals and the .NET 8 one for the REST API, DTOs and EF Core build.
 - **cs8:** covers Identity/bearer auth, xUnit and Docker. Logging has no video.
 - **js6:** there is no standalone event-loop video. The Fireship async/await video opens with the event loop. Philip Roberts' "What the heck is the event loop anyway?" is on the JSConf channel, which is not on the approved list.
+
+## Python and SQL
+
+Source file: `src/data/videos3.js` (`VIDEOS3`). Checked by `node scripts/verify-videos.mjs`.
+
+| Unit | Video title | Channel | Link | How verified |
+|---|---|---|---|---|
+| py1 Python Basics | Python for Beginners - Learn Coding with Python in 1 Hour (~60 min) | Programming with Mosh | https://www.youtube.com/watch?v=kqtD5dpn9C8 | oEmbed title + author_name (video agent) |
+| py1 Python Basics | Python Tutorial for Beginners 2: Strings - Working with Textual Data | Corey Schafer | https://www.youtube.com/watch?v=k9TUPpGqYTo | oEmbed title + author_name (video agent) |
+| py1 Python Basics | Python Full Course for free 🐍 | Bro Code | https://www.youtube.com/watch?v=ix9cRaBkVe0 | oEmbed title + author_name (video agent) |
+| py2 Control Flow & Functions | Python Tutorial for Beginners 6: Conditionals and Booleans - If, Else, and Elif Statements | Corey Schafer | https://www.youtube.com/watch?v=DZwmZ8Usvnk | oEmbed title + author_name (video agent) |
+| py2 Control Flow & Functions | Python Tutorial for Beginners 7: Loops and Iterations - For/While Loops | Corey Schafer | https://www.youtube.com/watch?v=6iF8Xb7Z3wQ | oEmbed title + author_name (video agent) |
+| py2 Control Flow & Functions | Python Tutorial for Beginners 8: Functions | Corey Schafer | https://www.youtube.com/watch?v=9Os0o3wzS_I | oEmbed title + author_name (video agent) |
+| py3 Data Structures | Python Tutorial for Beginners 4: Lists, Tuples, and Sets | Corey Schafer | https://www.youtube.com/watch?v=W8KRzm-HUcc | oEmbed title + author_name (video agent) |
+| py3 Data Structures | Python Tutorial for Beginners 5: Dictionaries - Working with Key-Value Pairs | Corey Schafer | https://www.youtube.com/watch?v=daefaLgNkw0 | oEmbed title + author_name (video agent) |
+| py3 Data Structures | Python Tutorial: Comprehensions - How they work and why you should be using them | Corey Schafer | https://www.youtube.com/watch?v=3dt4OGnU5sM | oEmbed title + author_name (video agent) |
+| py4 Files, Errors & Modules | Python Tutorial: File Objects - Reading and Writing to Files | Corey Schafer | https://www.youtube.com/watch?v=Uh2ebFW8OYM | oEmbed title + author_name (video agent) |
+| py4 Files, Errors & Modules | Python Tutorial: Using Try/Except Blocks for Error Handling | Corey Schafer | https://www.youtube.com/watch?v=NIWwJbo-9_8 | oEmbed title + author_name (video agent) |
+| py4 Files, Errors & Modules | Python Tutorial for Beginners 9: Import Modules and Exploring The Standard Library | Corey Schafer | https://www.youtube.com/watch?v=CqvZ3vGoGs0 | oEmbed title + author_name (video agent) |
+| py5 Object-Oriented Python | Python OOP Tutorial 1: Classes and Instances | Corey Schafer | https://www.youtube.com/watch?v=ZDa-Z5JzLYM | oEmbed title + author_name (video agent) |
+| py5 Object-Oriented Python | Python OOP Tutorial 4: Inheritance - Creating Subclasses | Corey Schafer | https://www.youtube.com/watch?v=RSl87lqOXDE | oEmbed title + author_name (video agent) |
+| py5 Object-Oriented Python | This Is Why Python Data Classes Are Awesome | ArjanCodes | https://www.youtube.com/watch?v=CvQ7e6yUtnw | oEmbed title + author_name (video agent) |
+| py6 Pythonic Python | Python Tutorial: Generators - How to use them and the benefits you receive | Corey Schafer | https://www.youtube.com/watch?v=bD05uGo_sVI | oEmbed title + author_name (video agent) |
+| py6 Pythonic Python | Python Tutorial: Decorators - Dynamically Alter The Functionality Of Your Functions | Corey Schafer | https://www.youtube.com/watch?v=FsAPt_9Bf3U | oEmbed title + author_name (video agent) |
+| py6 Pythonic Python | Python Typing - Type Hints & Annotations | Tech With Tim | https://www.youtube.com/watch?v=QORvB-_mbZ0 | oEmbed title + author_name (video agent) |
+| py7 Web with Flask | Python Flask Tutorial: Full-Featured Web App Part 1 - Getting Started | Corey Schafer | https://www.youtube.com/watch?v=MwZwr5Tvyxo | oEmbed title + author_name (video agent) |
+| py7 Web with Flask | Getting Started With Flask-SQLAlchemy | Pretty Printed | https://www.youtube.com/watch?v=jTiyt6W1Qpo | oEmbed title + author_name (video agent) |
+| py7 Web with Flask | Intro to Flask Blueprints | Pretty Printed | https://www.youtube.com/watch?v=pjVhrIJFUEs | oEmbed title + author_name (video agent) |
+| py8 Production Python | Please Learn How To Write Tests in Python… • Pytest Tutorial | Tech With Tim | https://www.youtube.com/watch?v=EgpLj86ZHFQ | oEmbed title + author_name (video agent) |
+| py8 Production Python | This Tool Replaces pip, Poetry, pyenv, and More (It's Fast) | ArjanCodes | https://www.youtube.com/watch?v=qh98qOND6MI | oEmbed title + author_name (video agent) |
+| py8 Production Python | Python Tutorial: AsyncIO - Complete Guide to Asynchronous Programming with Animations | Corey Schafer | https://www.youtube.com/watch?v=oAkLSJNr5zY | oEmbed title + author_name (video agent) |
+| sq1 Database & SELECT basics | SQL Tutorial - Full Database Course for Beginners | freeCodeCamp.org | https://www.youtube.com/watch?v=HXV3zeQKqGY | oEmbed title + author_name (video agent) |
+| sq1 Database & SELECT basics | Select Statement in MySQL \| Beginner MySQL Series | Alex The Analyst | https://www.youtube.com/watch?v=HYD8KjPB9F8 | oEmbed title + author_name (video agent) |
+| sq1 Database & SELECT basics | Limit + Aliasing in MySQL \| MySQL Beginner Series | Alex The Analyst | https://www.youtube.com/watch?v=ZnAydTqCtFU | oEmbed title + author_name (video agent) |
+| sq2 Filtering & functions | Where Clause in MySQL \| Beginner MySQL Series | Alex The Analyst | https://www.youtube.com/watch?v=MARn_mssG4A | oEmbed title + author_name (video agent) |
+| sq2 Filtering & functions | String Functions in MySQL \| Intermediate MySQL Series | Alex The Analyst | https://www.youtube.com/watch?v=KRXSJb9ql1Y | oEmbed title + author_name (video agent) |
+| sq2 Filtering & functions | Case Statements in MySQL \| Intermediate MySQL | Alex The Analyst | https://www.youtube.com/watch?v=RYIiOG4LsvQ | oEmbed title + author_name (video agent) |
+| sq3 Aggregation | Group By + Order By in MySQL \| Beginner MySQL Series | Alex The Analyst | https://www.youtube.com/watch?v=zgYqUP_PhQo | oEmbed title + author_name (video agent) |
+| sq3 Aggregation | Having vs Where in MySQL \| Beginner MySQL Series | Alex The Analyst | https://www.youtube.com/watch?v=dCNjUOc1cBY | oEmbed title + author_name (video agent) |
+| sq4 Joins | Joins in MySQL \| Intermediate MySQL | Alex The Analyst | https://www.youtube.com/watch?v=lXQzD09BOH0 | oEmbed title + author_name (video agent) |
+| sq4 Joins | Unions in MySQL \| Intermediate MySQL | Alex The Analyst | https://www.youtube.com/watch?v=iTQW_nDp938 | oEmbed title + author_name (video agent) |
+| sq4 Joins | SQL Course for Beginners [Full Course] | Programming with Mosh | https://www.youtube.com/watch?v=7S_tz1z_5bA | oEmbed title + author_name (video agent) |
+| sq5 Subqueries & CTEs | Subqueries in MySQL \| Intermediate MySQL | Alex The Analyst | https://www.youtube.com/watch?v=Vj6RqA_X-IE | oEmbed title + author_name (video agent) |
+| sq5 Subqueries & CTEs | CTEs in MySQL \| Advanced MySQL Series | Alex The Analyst | https://www.youtube.com/watch?v=UC7uvOqcUTs | oEmbed title + author_name (video agent) |
+| sq5 Subqueries & CTEs | Window Functions in MySQL \| Intermediate MySQL | Alex The Analyst | https://www.youtube.com/watch?v=7NBt0V8ebGk | oEmbed title + author_name (video agent) |
+| sq6 Database Design | Database Design Course - Learn how to design and plan a database for beginners | freeCodeCamp.org | https://www.youtube.com/watch?v=ztHopE5Wnpc | oEmbed title + author_name (video agent) |
+| sq6 Database Design | MySQL: FOREIGN KEYS are easy (kind of) | Bro Code | https://www.youtube.com/watch?v=rFssfx37UJw | oEmbed title + author_name (video agent) |
+| sq7 Modifying data & transactions | MySQL: How to UPDATE and DELETE data from a TABLE | Bro Code | https://www.youtube.com/watch?v=OB2leB2iZ6U | oEmbed title + author_name (video agent) |
+| sq7 Modifying data & transactions | MySQL: AUTOCOMMIT, COMMIT, ROLLBACK | Bro Code | https://www.youtube.com/watch?v=GOQVlrQohtM | oEmbed title + author_name (video agent) |
+| sq7 Modifying data & transactions | Relational Database ACID Transactions (Explained by Example) | Hussein Nasser | https://www.youtube.com/watch?v=pomxJOFVcQs | oEmbed title + author_name (video agent) |
+| sq8 Performance & real-world SQL | MySQL: INDEXES are awesome | Bro Code | https://www.youtube.com/watch?v=t0grczCICMk | oEmbed title + author_name (video agent) |
+| sq8 Performance & real-world SQL | MySQL VIEWS are awesome | Bro Code | https://www.youtube.com/watch?v=wciubfRhvtM | oEmbed title + author_name (video agent) |
+| sq8 Performance & real-world SQL | Hacking Websites with SQL Injection - Computerphile | Computerphile | https://www.youtube.com/watch?v=_jKylhJtPmI | oEmbed title + author_name (video agent) |
+
+### Known gaps / compromises (Python + SQL)
+- **sq3 (Aggregation):** only 2 videos (GROUP BY/ORDER BY and HAVING vs WHERE). Aggregate functions (COUNT/SUM/AVG) are shown inside the GROUP BY video; no separate famous-channel video was added.
+- **sq6 (Database Design):** only 2 videos (freeCodeCamp database design course, which covers keys, relationships, ER diagrams and normalization; Bro Code foreign keys). Dedicated normalization videos found were from channels not on the approved list (e.g. Decomplexify).
+- **sq1-sq5:** mostly Alex The Analyst's MySQL series. The SQL is standard, but some syntax (LIMIT, string functions) is MySQL-flavoured.
+- **sq7:** isolation levels have no video (Hussein Nasser's ACID video touches isolation; no dedicated isolation-levels video from an approved channel was confirmed). CREATE/ALTER TABLE are covered in the freeCodeCamp SQL course (sq1).
+- **sq8:** covers indexes, views and SQL injection. EXPLAIN/query plans, parameterized queries and engine differences (PostgreSQL/MySQL/SQLite/SQL Server) have no dedicated video.
+- **sq4:** the Mosh SQL course is a full 3-hour course. Its joins chapter is the relevant part. FULL/self join are not shown as separate videos.
+- **py1:** the Bro Code course is ~12 hours (2024). Treat it as a reference course, not a single lesson.
+- **py2:** covers if/elif, loops and functions. *args/**kwargs and scope have no separate video. The Corey Schafer functions video covers args/kwargs.
+- **py4:** pathlib and pip/venv have no separate video here. Corey Schafer's venv video (Kg1Yvry_Ydk) was found in search but not oEmbed-checked, so it was left out.
+- **py5:** dunder methods have no video here. Corey Schafer's OOP Tutorial 5 (3ohzBxoFHAY) was found in search but not oEmbed-checked, and the unit already has 3 videos.
+- **py6:** context managers, lambdas, collections/itertools/datetime/json have no video. The unit is capped at 3.
+- **py7:** the Corey Schafer Flask series is from 2018 (Flask 1.x). The concepts still apply. JSON APIs have no dedicated video.
+- **py8:** covers pytest, uv and asyncio. Logging, packaging and deployment have no video.
+- **Recency:** most Corey Schafer basics videos predate Python 3.12. The Bro Code course, ArjanCodes uv video, Tech With Tim pytest video and Corey Schafer AsyncIO video are recent.
