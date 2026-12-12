@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Code2, Lock, PenTool } from 'lucide-react';
+import { ArrowRight, Lock, PenTool } from 'lucide-react';
 import { useApp } from '../store.jsx';
 import { useNav } from '../components/Nav.jsx';
 import { Screen } from '../components/UI.jsx';
 import ProgressRing, { Bar } from '../components/ProgressRing.jsx';
 import Icon from '../components/Icon.jsx';
-import { LANGS, TRACK_MAP, levelProgress, trackProgress, unitStatuses } from '../lib/tracks.js';
+import { LANGS, PROG_LANGS, TRACK_MAP, levelProgress, trackProgress, unitStatuses } from '../lib/tracks.js';
 import { sound } from '../lib/sound.js';
 
 function TrackBlock({ track, onOpen, accent, icon, title, sub, i }) {
@@ -59,7 +59,18 @@ export default function Paths() {
         <p className="muted">{t('pathsSub')}</p>
       </header>
       <TrackBlock i={0} track={TRACK_MAP.uiux} accent="blue" icon={<PenTool size={24} />} title={t('uiuxCardTitle')} sub={t.x(TRACK_MAP.uiux.subtitle) || t('fromBeginnerPro')} onOpen={go(() => nav.push('track', { trackId: 'uiux' }))} />
-      <TrackBlock i={1} track={TRACK_MAP.react} accent="teal" icon={<Code2 size={24} />} title={t('progCardTitle') + ' · React'} sub={t.x(TRACK_MAP.react.subtitle) || t('fromBeginnerPro')} onOpen={go(() => nav.push('languages'))} />
+      {PROG_LANGS.map((l, i) => (
+        <TrackBlock
+          key={l.id}
+          i={i + 1}
+          track={TRACK_MAP[l.id]}
+          accent="teal"
+          icon={<Icon name={l.icon} size={24} />}
+          title={t('progCardTitle') + ' · ' + ((lang === 'ar' && l.nameAr) || l.name)}
+          sub={t.x(TRACK_MAP[l.id].subtitle) || t('fromBeginnerPro')}
+          onOpen={go(() => nav.push('track', { trackId: l.id }))}
+        />
+      ))}
       <div className="sec-head">
         <h2>{t('comingSoon')}</h2>
       </div>

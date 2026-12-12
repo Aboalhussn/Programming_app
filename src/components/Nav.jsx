@@ -33,12 +33,32 @@ export function NavProvider({ initial = 'home', children }) {
   const { t } = useApp();
   const lastRootBack = useRef(0);
 
+  // histDepth = how many history entries we pushed above the app's base entry.
+  // Kept equal to stack.length - 1 so browser back never lands on a "dead" entry.
+  const histDepth = useRef(0);
+  const ignorePops = useRef(0);
   const pushHist = () => {
     if (!hist) return;
     try {
       window.history.pushState({ sf: Date.now() }, '');
+      histDepth.current += 1;
     } catch {
       /* ignore */
+    }
+  };
+  // jump straight back to `target` entries above the base (one popstate, which we ignore)
+  const rewindHist = (target) => {
+    if (!hist) return false;
+    const n = histDepth.current - target;
+    if (n <= 0) return false;
+    try {
+      ignorePops.current += 1;
+      histDepth.current = target;
+      window.history.go(-n);
+      return true;
+    } catch {
+      ignorePops.current -= 1;
+      return false;
     }
   };
   const replaceHist = () => {
@@ -58,6 +78,11 @@ export function NavProvider({ initial = 'home', children }) {
   useEffect(() => {
     replaceHist();
     const onPop = () => {
+      if (ignorePops.current > 0) {
+        ignorePops.current -= 1;
+        return;
+      }
+      histDepth.current = Math.max(0, histDepth.current - 1);
       if (runTopBackHandler()) {
         pushHist(); // a dialog/sheet consumed it; keep our history entry
         return;
@@ -165,7 +190,7 @@ export function NavProvider({ initial = 'home', children }) {
     setDir(0);
     guardRef.current = null;
     if (name === 'home') {
-      if (s.length === 2 && TABS.includes(top.name) && hist) {
+      if (s.length === 2 && TABS.includes(top.name) && hist && histDepth.current === 1) {
         try {
           window.history.back();
           return;
@@ -173,12 +198,15 @@ export function NavProvider({ initial = 'home', children }) {
           /* ignore */
         }
       }
+      // from a deeper stack: drop every entry we pushed so the next browser back leaves cleanly
+      if (!rewindHist(0)) replaceHist();
       setStack([s[0].name === 'home' ? s[0] : entry('home')]);
-      replaceHist();
       return;
     }
     const base = s[0].name === 'home' ? s[0] : entry('home');
-    if (s.length === 2 && TABS.includes(top.name)) replaceHist();
+    // [home, tab] needs exactly one entry above the base: reuse, rewind or push
+    if (histDepth.current > 1) rewindHist(1);
+    else if (histDepth.current === 1) replaceHist();
     else pushHist();
     setStack([base, entry(name)]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -188,7 +216,7 @@ export function NavProvider({ initial = 'home', children }) {
     setDir(0);
     guardRef.current = null;
     setStack([entry(name)]);
-    replaceHist();
+    if (!rewindHist(0)) replaceHist();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

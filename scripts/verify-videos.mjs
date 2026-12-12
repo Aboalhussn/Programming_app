@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// Verifies every YouTube video in src/data/videos.js still exists (public/unlisted, embeddable metadata).
+// Verifies every YouTube video in src/data/videos.js and src/data/videos2.js still exists (public/unlisted, embeddable metadata).
 // Usage: node scripts/verify-videos.mjs   (Node 18+, uses global fetch)
 // Exit code 1 if any video is missing, so it can fail a weekly GitHub Actions job.
 import { VIDEOS } from '../src/data/videos.js';
+import { VIDEOS2 } from '../src/data/videos2.js';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -32,7 +33,7 @@ let missing = 0;
 let total = 0;
 const warnings = [];
 
-for (const [unit, list] of Object.entries(VIDEOS)) {
+for (const [unit, list] of Object.entries({ ...VIDEOS, ...VIDEOS2 })) {
   if (!Array.isArray(list) || list.length < 1 || list.length > 3) {
     warnings.push(`${unit}: expected 1-3 videos, got ${Array.isArray(list) ? list.length : typeof list}`);
   }

@@ -1,7 +1,7 @@
 {
   "name": "SkillForge — Learn. Practice. Level Up.",
   "short_name": "SkillForge",
-  "description": "Learn UI/UX and React from beginner to pro — lessons, videos, quizzes and challenges in English and Arabic.",
+  "description": "Learn UI/UX, React, JavaScript + TypeScript and C# from beginner to pro — lessons, videos, quizzes and challenges in English and Arabic.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

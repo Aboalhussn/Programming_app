@@ -6,14 +6,26 @@ import { useNav } from '../components/Nav.jsx';
 import { Screen, TopBar } from '../components/UI.jsx';
 import Icon from '../components/Icon.jsx';
 import { CodeWindowIllustration } from '../components/Illustrations.jsx';
-import { LANGS } from '../lib/tracks.js';
+import { LANGS, PROG_LANGS, trackProgress, getTrack } from '../lib/tracks.js';
 import { sound } from '../lib/sound.js';
 import { haptic } from '../lib/haptics.js';
 
 export default function Languages() {
-  const { t, lang } = useApp();
+  const { t, lang, progress } = useApp();
   const nav = useNav();
-  const [sel, setSel] = useState('react');
+  // default: the language the user has progressed most in, else the first active one
+  const [sel, setSel] = useState(() => {
+    let best = PROG_LANGS[0]?.id || 'react';
+    let bestPct = 0;
+    for (const l of PROG_LANGS) {
+      const p = trackProgress(getTrack(l.id), progress);
+      if (p > bestPct) {
+        bestPct = p;
+        best = l.id;
+      }
+    }
+    return best;
+  });
   return (
     <Screen className="langs">
       <TopBar
@@ -75,7 +87,7 @@ export default function Languages() {
           className="btn btn-primary btn-lg btn-block"
           onClick={() => {
             sound.tap();
-            nav.push('track', { trackId: 'react' });
+            nav.push('track', { trackId: sel });
           }}
         >
           {t('continue')} <ArrowRight size={18} className="flip-rtl" />

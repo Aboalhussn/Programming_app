@@ -1,9 +1,15 @@
-import { UIUX, REACT, LANGUAGES } from '../data/index.js';
+import { LANGUAGES, TRACKS } from '../data/index.js';
 
 const safeTrack = (t, id) => ({ id, title: { en: id }, subtitle: { en: '' }, levels: [], units: [], ...(t || {}) });
-export const TRACK_MAP = { uiux: safeTrack(UIUX, 'uiux'), react: safeTrack(REACT, 'react') };
-export const TRACK_LIST = [TRACK_MAP.uiux, TRACK_MAP.react];
 export const LANGS = Array.isArray(LANGUAGES) ? LANGUAGES : [];
+// Programming languages that have a full track (status 'active' and data present)
+export const PROG_LANGS = LANGS.filter((l) => l.status === 'active' && TRACKS?.[l.id]);
+export const TRACK_MAP = Object.fromEntries(
+  ['uiux', ...PROG_LANGS.map((l) => l.id)].map((id) => [id, safeTrack(TRACKS?.[id], id)]),
+);
+export const TRACK_LIST = Object.values(TRACK_MAP);
+export const PROG_TRACKS = PROG_LANGS.map((l) => TRACK_MAP[l.id]);
+export const langOf = (trackId) => LANGS.find((l) => l.id === trackId) || null;
 export const getTrack = (id) => TRACK_MAP[id] || null;
 export const getUnit = (trackId, unitId) => getTrack(trackId)?.units?.find((u) => u.id === unitId) || null;
 export const trackOfUnit = (unitId) => TRACK_LIST.find((t) => t.units.some((u) => u.id === unitId)) || null;

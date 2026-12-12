@@ -66,3 +66,66 @@ To re-check (runs weekly in CI): `node scripts/verify-videos.mjs`. It exits with
 - **ux4:** NNgroup has no single video covering all 10 heuristics. This unit uses heuristics #1 and #4 plus Fitts's Law. Heuristic #10 (iIQVRzatb50, NNgroup, verified) is another option.
 - **re5:** React Compiler: 3A7bq_pMvnY was dropped because it is a re-upload by "MasterDotDev", not Web Dev Simplified. The compiler is covered by the React Conf 2024 Day 1 keynote.
 - **re4:** the Web Dev Simplified videos are older (pre-React 19) but still correct for refs/effects. useEffectEvent is not covered by any of them.
+
+## JavaScript + TypeScript and C# / ASP.NET
+
+Source file: `src/data/videos2.js` (`VIDEOS2`).
+
+| Unit | Video title | Channel | Link | How verified |
+|---|---|---|---|---|
+| js1 JS Basics | JavaScript Course for Beginners – Your First Step to Web Development | Programming with Mosh | https://www.youtube.com/watch?v=W6NZfCO5SIk | oEmbed title + author_name (video agent) |
+| js1 JS Basics | Learn JavaScript - Full Course for Beginners | freeCodeCamp.org | https://www.youtube.com/watch?v=PkZNo7MFNFg | oEmbed title + author_name (video agent) |
+| js1 JS Basics | JavaScript in 100 Seconds | Fireship | https://www.youtube.com/watch?v=DHjqpvDnNGE | oEmbed title + author_name (video agent) |
+| js2 Control Flow & Functions | 100+ JavaScript Concepts you Need to Know | Fireship | https://www.youtube.com/watch?v=lkIFF4maKMU | oEmbed title + author_name (video agent) |
+| js2 Control Flow & Functions | JavaScript ES6 Arrow Functions Tutorial | Web Dev Simplified | https://www.youtube.com/watch?v=h33Srr5J9nY | oEmbed title + author_name (video agent) |
+| js2 Control Flow & Functions | Learn Closures In 7 Minutes (~7 min) | Web Dev Simplified | https://www.youtube.com/watch?v=3a0I8ICR1Vg | oEmbed title + author_name (video agent) |
+| js3 Arrays & Objects | 8 Must Know JavaScript Array Methods | Web Dev Simplified | https://www.youtube.com/watch?v=R8rmfD9Y5-c | oEmbed title + author_name (video agent) |
+| js3 Arrays & Objects | Learn JSON in 10 Minutes (~10 min) | Web Dev Simplified | https://www.youtube.com/watch?v=iiADhChRriM | oEmbed title + author_name (video agent) |
+| js4 DOM & Events | Learn DOM Manipulation In 18 Minutes (~18 min) | Web Dev Simplified | https://www.youtube.com/watch?v=y17RuWkWdn8 | oEmbed title + author_name (video agent) |
+| js4 DOM & Events | Learn JavaScript Event Listeners In 18 Minutes (~18 min) | Web Dev Simplified | https://www.youtube.com/watch?v=XF1_MlZ5l6M | oEmbed title + author_name (video agent) |
+| js4 DOM & Events | JavaScript Cookies vs Local Storage vs Session Storage | Web Dev Simplified | https://www.youtube.com/watch?v=GihQAC1I39Q | oEmbed title + author_name (video agent) |
+| js5 Modern JavaScript | Why Is Array/Object Destructuring So Useful And How To Use It | Web Dev Simplified | https://www.youtube.com/watch?v=NIq3qLaHCIs | oEmbed title + author_name (video agent) |
+| js5 Modern JavaScript | JavaScript ES6 Modules | Web Dev Simplified | https://www.youtube.com/watch?v=cRHQNNcYf6s | oEmbed title + author_name (video agent) |
+| js5 Modern JavaScript | Object-oriented Programming in JavaScript: Made Super Simple \| Mosh | Programming with Mosh | https://www.youtube.com/watch?v=PFmuCDHHpwk | oEmbed title + author_name (video agent) |
+| js6 Async JavaScript | The Async Await Episode I Promised | Fireship | https://www.youtube.com/watch?v=vn3tm0quoqE | oEmbed title + author_name (video agent) |
+| js6 Async JavaScript | JavaScript Promises In 10 Minutes (~10 min) | Web Dev Simplified | https://www.youtube.com/watch?v=DHvZLI7Db8E | oEmbed title + author_name (video agent) |
+| js6 Async JavaScript | Learn Fetch API In 6 Minutes (~6 min) | Web Dev Simplified | https://www.youtube.com/watch?v=cuEtnrL9-H0 | oEmbed title + author_name (video agent) |
+| js7 TypeScript Basics | TypeScript in 100 Seconds | Fireship | https://www.youtube.com/watch?v=zQnBQ4tB3ZA | oEmbed title + author_name (video agent) |
+| js7 TypeScript Basics | TypeScript Tutorial for Beginners | Programming with Mosh | https://www.youtube.com/watch?v=d56mG7DezGs | oEmbed title + author_name (video agent) |
+| js7 TypeScript Basics | Learn TypeScript – Full Tutorial | freeCodeCamp.org | https://www.youtube.com/watch?v=30LWjhZzg50 | oEmbed title + author_name (video agent) |
+| js8 Advanced TypeScript | Learn TypeScript Generics In 13 Minutes (~13 min) | Web Dev Simplified | https://www.youtube.com/watch?v=EcCTIExsqmI | oEmbed title + author_name (video agent) |
+| js8 Advanced TypeScript | No BS TS #14 - Mapped Types in Typescript | Jack Herrington | https://www.youtube.com/watch?v=0-BsmzlMMIw | oEmbed title + author_name (video agent) |
+| js8 Advanced TypeScript | 6 TypeScript tips to turn you into a WIZARD | Matt Pocock | https://www.youtube.com/watch?v=lraHlXpuhKs | oEmbed title + author_name (video agent) |
+| cs1 C# Basics | C# for Beginners \| Full 2-hour course (~120 min) | dotnet | https://www.youtube.com/watch?v=Z5JS36NlJiU | oEmbed title + author_name (video agent) |
+| cs1 C# Basics | C# Tutorial For Beginners - Learn C# Basics in 1 Hour (~60 min) | Programming with Mosh | https://www.youtube.com/watch?v=gfkTfcpWqAY | oEmbed title + author_name (video agent) |
+| cs1 C# Basics | C# in 100 Seconds | Fireship | https://www.youtube.com/watch?v=ravLFzIguCM | oEmbed title + author_name (video agent) |
+| cs2 Control Flow & Methods | C# Tutorial - Full Course for Beginners | freeCodeCamp.org | https://www.youtube.com/watch?v=GhQdlIFylQ8 | oEmbed title + author_name (video agent) |
+| cs2 Control Flow & Methods | C# Fundamentals for Beginners | Microsoft Developer | https://www.youtube.com/watch?v=0QUgvfuKvWU | oEmbed title + author_name (video agent) |
+| cs2 Control Flow & Methods | Switch Expressions In C# | IAmTimCorey | https://www.youtube.com/watch?v=ALp3Dro7SE8 | oEmbed title + author_name (video agent) |
+| cs3 Object-Oriented C# | Interfaces vs Abstract Classes | Raw Coding | https://www.youtube.com/watch?v=PPZ_vZcF2AU | oEmbed title + author_name (video agent) |
+| cs3 Object-Oriented C# | What are record types in C# and how they ACTUALLY work | Nick Chapsas | https://www.youtube.com/watch?v=9v6RENPk5iM | oEmbed title + author_name (video agent) |
+| cs4 Collections & LINQ | The Dictionary Data Structure in C# in 10 Minutes or Less (~10 min) | IAmTimCorey | https://www.youtube.com/watch?v=R94JHIXdTk0 | oEmbed title + author_name (video agent) |
+| cs4 Collections & LINQ | Part 1   What is LINQ | kudvenkat | https://www.youtube.com/watch?v=z3PowDJKOSA | oEmbed title + author_name (video agent) |
+| cs4 Collections & LINQ | Deep .NET: Deep Dive on LINQ with Stephen Toub and Scott Hanselman | dotnet | https://www.youtube.com/watch?v=xKr96nIyCFM | oEmbed title + author_name (video agent) |
+| cs5 Modern C# | C# Async / Await - Make your app more responsive and faster with asynchronous programming | IAmTimCorey | https://www.youtube.com/watch?v=2moh18sh5p4 | oEmbed title + author_name (video agent) |
+| cs5 Modern C# | Handling Exceptions in C# - When to catch them, where to catch them, and how to catch them | IAmTimCorey | https://www.youtube.com/watch?v=LSkbnpjCEkk | oEmbed title + author_name (video agent) |
+| cs5 Modern C# | C# 11's new List Patterns are a bit too powerful | Nick Chapsas | https://www.youtube.com/watch?v=z7bW83Xr1R0 | oEmbed title + author_name (video agent) |
+| cs6 ASP.NET Core Fundamentals | ASP.NET Core Full Course For Beginners (.NET 10) | Julio Casal | https://www.youtube.com/watch?v=YbRe4iIVYJk | oEmbed title + author_name (video agent) |
+| cs6 ASP.NET Core Fundamentals | Structuring Dependency Injection In ASP.NET Core The Right Way | Milan Jovanović | https://www.youtube.com/watch?v=tKEF6xaeoig | oEmbed title + author_name (video agent) |
+| cs6 ASP.NET Core Fundamentals | Middleware in ASP NET Core | kudvenkat | https://www.youtube.com/watch?v=ALu4jtvjSYw | oEmbed title + author_name (video agent) |
+| cs7 Web APIs & EF Core | ASP.NET Core Full Course For Beginners (.NET 8) | Julio Casal | https://www.youtube.com/watch?v=AhAxLiGC7Pc | oEmbed title + author_name (video agent) |
+| cs7 Web APIs & EF Core | .NET 8 Web API & Entity Framework 🚀 Full CRUD Course (with Code-First Migrations & SQL Server) | Patrick God | https://www.youtube.com/watch?v=b8fFRX0T38M | oEmbed title + author_name (video agent) |
+| cs7 Web APIs & EF Core | Getting Started with Entity Framework Core [1 of 5] \| Entity Framework Core for Beginners | dotnet | https://www.youtube.com/watch?v=SryQxUeChMc | oEmbed title + author_name (video agent) |
+| cs8 Production ASP.NET | .NET 8 Authentication with Identity in a Web API with Bearer Tokens & Cookies 🔒 | Patrick God | https://www.youtube.com/watch?v=8J3nuUegtL4 | oEmbed title + author_name (video agent) |
+| cs8 Production ASP.NET | Intro to Unit Testing in C# using XUnit | IAmTimCorey | https://www.youtube.com/watch?v=ub3P8c87cwk | oEmbed title + author_name (video agent) |
+| cs8 Production ASP.NET | Docker Full Course For .NET Developers | Julio Casal | https://www.youtube.com/watch?v=cWMztQwIQNs | oEmbed title + author_name (video agent) |
+
+### Known gaps / compromises (JS/TS + C#)
+- **cs3 (Object-Oriented C#):** only 2 videos (interfaces vs abstract classes, records). No famous-channel video for classes/properties/constructors was confirmed; one candidate ("C# Intermediate: Classes, Interfaces and OOP", WUQqnjJiyFc) was a re-upload by "Virginia Velasquez", not Programming with Mosh, so it was dropped. The freeCodeCamp C# course in cs2 also covers classes and constructors.
+- **js3 (Arrays & Objects):** only 2 videos (array methods and JSON). No dedicated famous-channel "objects" video was confirmed.
+- **cs4:** the kudvenkat LINQ intro is old (pre-.NET Core) but the LINQ basics are unchanged. The dotnet "Deep .NET" LINQ video is advanced (internals/performance). A .NET 9 LINQ video (unqWxgUmDAY) was dropped because it is by "Poorna Soysa", not a famous channel.
+- **cs5:** covers async/await, exceptions and pattern matching. Generics and nullable reference types have no video. Every nullable-reference-types candidate found was from a small channel.
+- **cs6:** the kudvenkat middleware video is from the ASP.NET Core 2.x era. The pipeline concept still applies, but it uses Startup.cs instead of minimal hosting.
+- **cs6/cs7:** both Julio Casal full courses are used: the .NET 10 one for fundamentals and the .NET 8 one for the REST API, DTOs and EF Core build.
+- **cs8:** covers Identity/bearer auth, xUnit and Docker. Logging has no video.
+- **js6:** there is no standalone event-loop video. The Fireship async/await video opens with the event loop. Philip Roberts' "What the heck is the event loop anyway?" is on the JSConf channel, which is not on the approved list.

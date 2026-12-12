@@ -8,7 +8,7 @@ import Avatar from '../components/Avatar.jsx';
 import ProgressRing, { Bar } from '../components/ProgressRing.jsx';
 import { LaptopIllustration, PenIllustration } from '../components/Illustrations.jsx';
 import Icon from '../components/Icon.jsx';
-import { getTrack, getUnit, trackProgress } from '../lib/tracks.js';
+import { PROG_TRACKS, getTrack, getUnit, trackProgress } from '../lib/tracks.js';
 import { sound } from '../lib/sound.js';
 
 const fade = (i) => ({ initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { delay: 0.04 * i, duration: 0.35 } });
@@ -20,6 +20,9 @@ export default function Home({ reminder }) {
   const goalPct = Math.min(1, todayXp / goal);
   const last = progress.last;
   const lastTrack = last && getTrack(last.trackId);
+  // programming card: average over the languages the learner has started
+  const progStarted = PROG_TRACKS.map((tr) => trackProgress(tr, progress)).filter((p) => p > 0);
+  const progPct = progStarted.length ? progStarted.reduce((a, b) => a + b, 0) / progStarted.length : 0;
   const lastUnit = last && getUnit(last.trackId, last.unitId);
   const first = (user?.name || '').split(' ')[0];
 
@@ -101,8 +104,8 @@ export default function Home({ reminder }) {
           <h2>{t('progCardTitle')}</h2>
           <p>{t('progCardSub')}</p>
           <div className="tc-prog">
-            <Bar value={trackProgress(getTrack('react'), progress)} color="linear-gradient(90deg,#14B8A6,#22C55E)" />
-            <span>{Math.round(trackProgress(getTrack('react'), progress) * 100)}%</span>
+            <Bar value={progPct} color="linear-gradient(90deg,#14B8A6,#22C55E)" />
+            <span>{Math.round(progPct * 100)}%</span>
           </div>
         </div>
         <span className="round-arrow" aria-hidden="true">

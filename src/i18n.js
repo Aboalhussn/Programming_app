@@ -4,7 +4,7 @@ const en = {
   tagline: 'Learn. Practice. Level Up.',
   // auth
   welcome: 'Welcome to SkillForge',
-  welcomeSub: 'Your path from beginner to pro in UI/UX and React.',
+  welcomeSub: 'Your path from beginner to pro in UI/UX and programming.',
   login: 'Log in',
   register: 'Create account',
   fullName: 'Full name',
@@ -57,7 +57,7 @@ const en = {
   dismiss: 'Dismiss',
   // paths
   pathsTitle: 'Learning paths',
-  pathsSub: 'Two tracks, beginner to pro.',
+  pathsSub: 'Design and code, beginner to pro.',
   fromBeginnerPro: 'From Beginner to Pro',
   unitsCount: '{n} units',
   lessonsCount: '{n} lessons',
@@ -246,7 +246,7 @@ const ar = {
   appName: 'SkillForge',
   tagline: 'تعلّم. تدرّب. تطوّر.',
   welcome: 'أهلًا بك في SkillForge',
-  welcomeSub: 'طريقك من مبتدئ إلى محترف في UI/UX و React.',
+  welcomeSub: 'طريقك من مبتدئ إلى محترف في UI/UX والبرمجة.',
   login: 'تسجيل الدخول',
   register: 'إنشاء حساب',
   fullName: 'الاسم الكامل',
@@ -296,7 +296,7 @@ const ar = {
   reminderBanner: 'لم تحقق هدف اليوم بعد — درس سريع يحافظ على سلسلتك.',
   dismiss: 'إغلاق',
   pathsTitle: 'مسارات التعلّم',
-  pathsSub: 'مساران، من مبتدئ إلى محترف.',
+  pathsSub: 'التصميم والبرمجة، من مبتدئ إلى محترف.',
   fromBeginnerPro: 'من مبتدئ إلى محترف',
   unitsCount: '{n} وحدات',
   lessonsCount: '{n} دروس',
@@ -474,6 +474,15 @@ const ar = {
 
 export const STRINGS = { en, ar };
 
+// In Arabic (RTL) text, "C#" renders as "#C" and ".NET" as "NET." because '#' and '.' are
+// direction-neutral. A left-to-right mark (U+200E, invisible) pins them to the Latin word.
+const LRM = '\u200E';
+const fixOne = (s) =>
+  typeof s === 'string' && (s.includes('#') || s.includes('.NET'))
+    ? s.replace(/([A-Za-z])#(?!\u200E)/g, '$1#' + LRM).replace(/(^|[^\w\u200E.])\.NET/g, '$1' + LRM + '.NET')
+    : s;
+const bidiFix = (v) => (Array.isArray(v) ? v.map(fixOne) : fixOne(v));
+
 export function makeT(lang) {
   const dict = STRINGS[lang] || en;
   const t = (key, vars) => {
@@ -485,7 +494,7 @@ export function makeT(lang) {
   t.x = (v) => {
     if (v == null) return '';
     if (typeof v === 'string' || Array.isArray(v) || typeof v === 'number') return v;
-    if (typeof v === 'object') return v[lang] ?? v.en ?? '';
+    if (typeof v === 'object') return lang === 'ar' && v.ar != null ? bidiFix(v.ar) : v[lang] ?? v.en ?? '';
     return v;
   };
   t.lang = lang;
