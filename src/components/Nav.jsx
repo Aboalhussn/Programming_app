@@ -1,4 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { isNative } from '../lib/env.js';
+import { runTopBackHandler } from '../lib/backstack.js';
+import { useUI } from './Overlay.jsx';
+import { useApp } from '../store.jsx';
 
 const NavCtx = createContext(null);
 export const useNav = () => useContext(NavCtx);
@@ -21,7 +25,13 @@ export function NavProvider({ initial = 'home', children }) {
   stackRef.current = stack;
   const guardRef = useRef(null);
   const scrollMem = useRef({});
-  const hist = canUseHistory();
+  const native = isNative();
+  // On Android (Capacitor) the hardware back button is handled directly (see below),
+  // so the browser history API is only used on the web.
+  const hist = !native && canUseHistory();
+  const ui = useUI();
+  const { t } = useApp();
+  const lastRootBack = useRef(0);
 
   const pushHist = () => {
     if (!hist) return;
@@ -48,6 +58,10 @@ export function NavProvider({ initial = 'home', children }) {
   useEffect(() => {
     replaceHist();
     const onPop = () => {
+      if (runTopBackHandler()) {
+        pushHist(); // a dialog/sheet consumed it; keep our history entry
+        return;
+      }
       if (guardRef.current && stackRef.current.length > 1) {
         const g = guardRef.current;
         pushHist(); // restore the entry; the guard decides
@@ -60,6 +74,53 @@ export function NavProvider({ initial = 'home', children }) {
     return () => window.removeEventListener('popstate', onPop);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Android hardware back:
+  //  1) close an open dialog/sheet, 2) let a guard (e.g. quiz in progress) decide,
+  //  3) go back one screen (a top-level tab goes back to Home),
+  //  4) on Home: first press shows a hint, a second press within 2s exits the app.
+  const nativeBackRef = useRef(null);
+  nativeBackRef.current = () => {
+    if (runTopBackHandler()) return;
+    const s = stackRef.current;
+    if (s.length > 1) {
+      if (guardRef.current) {
+        guardRef.current();
+        return;
+      }
+      popLocal();
+      return;
+    }
+    const now = Date.now();
+    if (now - lastRootBack.current < 2000) {
+      import('@capacitor/app').then(({ App }) => App.exitApp()).catch(() => {});
+      return;
+    }
+    lastRootBack.current = now;
+    ui?.toast?.(t('pressBackAgain'), 'info');
+  };
+  useEffect(() => {
+    // test hook: simulates the Android back button
+    try {
+      window.__sfNativeBack = () => nativeBackRef.current?.();
+    } catch {
+      /* ignore */
+    }
+    if (!native) return undefined;
+    let handle = null;
+    let cancelled = false;
+    import('@capacitor/app')
+      .then(({ App }) => App.addListener('backButton', () => nativeBackRef.current?.()))
+      .then((h) => {
+        if (cancelled) h?.remove?.();
+        else handle = h;
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+      handle?.remove?.();
+    };
+  }, [native]);
 
   const push = useCallback((name, params) => {
     setDir(1);
@@ -75,6 +136,10 @@ export function NavProvider({ initial = 'home', children }) {
 
   const back = useCallback(() => {
     if (stackRef.current.length <= 1) return;
+    if (native) {
+      popLocal();
+      return;
+    }
     if (hist) {
       try {
         window.history.back();

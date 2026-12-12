@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { pushBackHandler } from '../lib/backstack.js';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BookOpen, Camera, ChevronRight, Flame, Image as ImageIcon, Pencil, Settings, Sparkles, Trash2, Trophy, X } from 'lucide-react';
 import { useApp } from '../store.jsx';
@@ -30,6 +31,7 @@ function EditSheet({ onClose }) {
   const [username, setUsername] = useState(user.username);
   const [err, setErr] = useState('');
   const file = useRef(null);
+  useEffect(() => pushBackHandler(onClose), [onClose]);
   const onFile = async (e) => {
     const f = e.target.files?.[0];
     e.target.value = '';

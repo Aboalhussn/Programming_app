@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AlertTriangle, CheckCircle2, Info } from 'lucide-react';
+import { pushBackHandler } from '../lib/backstack.js';
 
 const UICtx = createContext(null);
 export const useUI = () => useContext(UICtx);
@@ -63,7 +64,9 @@ function Dialog({ dialog, onClose }) {
       if (e.key === 'Escape') onClose(false);
     };
     window.addEventListener('keydown', onKey);
+    const unBack = pushBackHandler(() => onClose(false));
     return () => {
+      unBack();
       window.removeEventListener('keydown', onKey);
       prev?.focus?.();
     };
