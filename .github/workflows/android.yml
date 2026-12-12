@@ -70,3 +70,14 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: SkillForge-debug.apk
+
+      - name: Publish APK to the "latest" release (every push to main)
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: SkillForge — latest APK
+          body: Built automatically from the latest commit on main. Download SkillForge-debug.apk on your phone and install it.
+          prerelease: false
+          make_latest: true
+          files: SkillForge-debug.apk
