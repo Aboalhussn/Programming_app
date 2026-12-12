@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import LangLogo, { hasLogo } from '../components/LangLogo.jsx';
 import { motion } from 'framer-motion';
 import { BookOpen, Briefcase, Check, CheckCircle2, CircleHelp, Clock, Layers, Lock, Play, Target } from 'lucide-react';
 import { useApp } from '../store.jsx';
@@ -8,7 +9,7 @@ import { Screen, TopBar } from '../components/UI.jsx';
 import { Bar } from '../components/ProgressRing.jsx';
 import Icon from '../components/Icon.jsx';
 import { LaptopIllustration, PenIllustration } from '../components/Illustrations.jsx';
-import { getTrack, questionsOf, trackProgress, unitStatuses } from '../lib/tracks.js';
+import { getTrack, langOf, questionsOf, trackProgress, unitStatuses } from '../lib/tracks.js';
 import { sound } from '../lib/sound.js';
 import { haptic } from '../lib/haptics.js';
 
@@ -78,7 +79,7 @@ export default function TrackPath({ params }) {
           <h1 className="display sm">{t('fromBeginnerPro')}</h1>
           <p className="muted">{t.x(track.subtitle)}</p>
         </div>
-        <span className="th-art">{track.id === 'uiux' ? <PenIllustration size={84} /> : <LaptopIllustration size={84} />}</span>
+        <span className="th-art">{track.id === 'uiux' ? <PenIllustration size={84} /> : hasLogo(track.id) ? <span className="th-logo"><LangLogo lang={langOf(track.id)} size={56} /></span> : <LaptopIllustration size={84} />}</span>
         <div className="th-prog">
           <Bar value={pct} />
           <span>

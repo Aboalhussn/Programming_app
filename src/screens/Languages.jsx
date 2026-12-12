@@ -4,7 +4,7 @@ import { ArrowRight, Check, Settings } from 'lucide-react';
 import { useApp } from '../store.jsx';
 import { useNav } from '../components/Nav.jsx';
 import { Screen, TopBar } from '../components/UI.jsx';
-import Icon from '../components/Icon.jsx';
+import LangLogo from '../components/LangLogo.jsx';
 import { CodeWindowIllustration } from '../components/Illustrations.jsx';
 import { LANGS, PROG_LANGS, trackProgress, getTrack } from '../lib/tracks.js';
 import { sound } from '../lib/sound.js';
@@ -72,7 +72,7 @@ export default function Languages() {
                 </span>
               )}
               <span className="lt-ic" style={{ '--lc': l.color }}>
-                <Icon name={l.icon} size={28} />
+                <LangLogo lang={l} size={34} />
               </span>
               <span className="lt-name" dir={lang === 'ar' && l.nameAr ? 'rtl' : 'ltr'}>
                 {(lang === 'ar' && l.nameAr) || l.name}

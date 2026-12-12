@@ -4,7 +4,7 @@ import { useApp } from '../store.jsx';
 import { useNav } from '../components/Nav.jsx';
 import { Screen } from '../components/UI.jsx';
 import ProgressRing, { Bar } from '../components/ProgressRing.jsx';
-import Icon from '../components/Icon.jsx';
+import LangLogo from '../components/LangLogo.jsx';
 import { LANGS, PROG_LANGS, TRACK_MAP, levelProgress, trackProgress, unitStatuses } from '../lib/tracks.js';
 import { sound } from '../lib/sound.js';
 
@@ -64,8 +64,8 @@ export default function Paths() {
           key={l.id}
           i={i + 1}
           track={TRACK_MAP[l.id]}
-          accent="teal"
-          icon={<Icon name={l.icon} size={24} />}
+          accent="logo"
+          icon={<LangLogo lang={l} size={30} />}
           title={t('progCardTitle') + ' · ' + ((lang === 'ar' && l.nameAr) || l.name)}
           sub={t.x(TRACK_MAP[l.id].subtitle) || t('fromBeginnerPro')}
           onOpen={go(() => nav.push('track', { trackId: l.id }))}
@@ -78,7 +78,7 @@ export default function Paths() {
         {LANGS.filter((l) => l.status !== 'active').map((l) => (
           <div key={l.id} className="soon-chip card" aria-disabled="true">
             <span className="soon-ic" style={{ '--lc': l.color }}>
-              <Icon name={l.icon} size={18} />
+              <LangLogo lang={l} size={20} />
             </span>
             <span>{(lang === 'ar' && l.nameAr) || l.name}</span>
             <Lock size={13} className="muted" />
