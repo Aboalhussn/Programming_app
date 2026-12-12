@@ -1,0 +1,9 @@
+{
+  "appId": "com.mrhabzbz.skillforge",
+  "appName": "SkillForge",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#EEF4FF" },
+  "plugins": {
+    "LocalNotifications": { "iconColor": "#1D5CF5" }
+  }
+}

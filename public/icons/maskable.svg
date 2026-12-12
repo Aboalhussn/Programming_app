@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#3D8BFF"/>
+      <stop offset="0.55" stop-color="#1D5CF5"/>
+      <stop offset="1" stop-color="#0B2FA8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.28" cy="0.18" r="0.75">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="deep" cx="0.8" cy="0.95" r="0.6">
+      <stop offset="0" stop-color="#061A6B" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#061A6B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nib" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DCE8FF"/>
+    </linearGradient>
+    <linearGradient id="nibSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#9DB8F5" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD27A"/>
+      <stop offset="1" stop-color="#FF8A3D"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="18"/>
+      <feOffset dy="22"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.38"/></feComponentTransfer>
+      <feFlood flood-color="#041456"/>
+      <feComposite operator="in" in2="SourceAlpha"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <clipPath id="sq"><rect width="1024" height="1024" rx="0"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#sq)">
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+    <rect width="1024" height="1024" fill="url(#deep)"/>
+    <rect width="1024" height="1024" fill="url(#glow)"/>
+    <!-- soft orbit ring for depth -->
+    <ellipse cx="512" cy="560" rx="370" ry="120" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="10" transform="rotate(-14 512 560)"/>
+  </g>
+
+  <g transform="translate(512 512) scale(0.78) translate(-512 -512)"><!-- emblem -->
+  <g filter="url(#shadow)">
+    <!-- code brackets -->
+    <path d="M318 360 L178 512 L318 664" fill="none" stroke="#FFFFFF" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M706 360 L846 512 L706 664" fill="none" stroke="#FFFFFF" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- pen-tool nib -->
+    <g transform="translate(512 520)">
+      <!-- body -->
+      <path d="M0 -250 C 58 -170 118 -86 140 -10 C 154 40 132 92 96 128 L 50 176 L -50 176 L -96 128 C -132 92 -154 40 -140 -10 C -118 -86 -58 -170 0 -250 Z" fill="url(#nib)"/>
+      <path d="M0 -250 C 58 -170 118 -86 140 -10 C 154 40 132 92 96 128 L 50 176 L 0 176 Z" fill="url(#nibSide)"/>
+      <!-- slit + hole -->
+      <path d="M0 -236 L0 -52" stroke="#1D5CF5" stroke-width="22" stroke-linecap="round"/>
+      <circle cx="0" cy="-10" r="40" fill="#1D5CF5"/>
+      <circle cx="-12" cy="-22" r="12" fill="#FFFFFF" opacity="0.35"/>
+      <!-- holder -->
+      <rect x="-78" y="176" width="156" height="62" rx="22" fill="#FFFFFF"/>
+      <rect x="-78" y="206" width="156" height="32" rx="16" fill="#C9DAFF" opacity="0.7"/>
+    </g>
+  </g>
+
+  <!-- bezier anchor handles (UI/UX touch) -->
+  <g opacity="0.95">
+    <line x1="512" y1="272" x2="512" y2="210" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="8"/>
+  </g>
+
+  <!-- sparkle -->
+  <g transform="translate(790 230)">
+    <path d="M0 -70 C 10 -20 20 -10 70 0 C 20 10 10 20 0 70 C -10 20 -20 10 -70 0 C -20 -10 -10 -20 0 -70 Z" fill="url(#spark)" filter="url(#soft)" opacity="0.55"/>
+    <path d="M0 -70 C 10 -20 20 -10 70 0 C 20 10 10 20 0 70 C -10 20 -20 10 -70 0 C -20 -10 -10 -20 0 -70 Z" fill="url(#spark)"/>
+  </g>
+  <g transform="translate(232 214) scale(0.42)">
+    <path d="M0 -70 C 10 -20 20 -10 70 0 C 20 10 10 20 0 70 C -10 20 -20 10 -70 0 C -20 -10 -10 -20 0 -70 Z" fill="#FFFFFF" opacity="0.85"/>
+  </g>
+</g></svg>

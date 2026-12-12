@@ -1,0 +1,28 @@
+// SkillForge — learning tracks and programming languages.
+// LANGUAGES: { id, name (string), nameAr?, status: 'active'|'soon', color, icon (lucide-react), desc: {en, ar} }
+import { UIUX } from './uiux.js';
+import { REACT } from './react.js';
+
+export const LANGUAGES = [
+  { id: 'react', name: 'React', status: 'active', color: '#61DAFB', icon: 'Atom',
+    desc: { en: 'Components, hooks, React 19 and Next.js', ar: 'المكونات والخطافات و React 19 و Next.js' } },
+  { id: 'csharp', name: 'C# / ASP.NET', status: 'soon', color: '#512BD4', icon: 'Hash',
+    desc: { en: 'C#, .NET and ASP.NET Core web APIs', ar: 'لغة C# و .NET وواجهات ASP.NET Core' } },
+  { id: 'vue', name: 'Vue.js', status: 'soon', color: '#42B883', icon: 'Triangle',
+    desc: { en: 'Vue 3, Composition API and Nuxt', ar: 'Vue 3 وواجهة Composition API و Nuxt' } },
+  { id: 'python', name: 'Python', nameAr: 'بايثون', status: 'soon', color: '#3776AB', icon: 'Terminal',
+    desc: { en: 'Python basics, Flask and automation', ar: 'أساسيات بايثون و Flask والأتمتة' } },
+  { id: 'jsts', name: 'JavaScript + TypeScript', status: 'soon', color: '#3178C6', icon: 'Braces',
+    desc: { en: 'Modern JavaScript and type-safe TypeScript', ar: 'JavaScript الحديثة و TypeScript الآمنة الأنواع' } },
+  { id: 'flutter', name: 'Flutter (Dart)', status: 'soon', color: '#02569B', icon: 'Feather',
+    desc: { en: 'Cross-platform mobile apps with Dart', ar: 'تطبيقات هاتف متعددة المنصات بلغة Dart' } },
+  { id: 'sql', name: 'SQL', status: 'soon', color: '#F29111', icon: 'Database',
+    desc: { en: 'Queries, joins, indexes and database design', ar: 'الاستعلامات والربط والفهارس وتصميم قواعد البيانات' } },
+];
+// `name` stays a plain string (data contract); `nameAr` is set only where the Arabic name differs.
+// Helper for UIs that want a localized name:
+export const langName = (l, lang) => (lang === 'ar' && l.nameAr) || l.name;
+
+export const TRACKS = { uiux: UIUX, react: REACT };
+
+export { UIUX, REACT };

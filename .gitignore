@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-single/
+*.log
+.DS_Store
+.env
+.env.*
+.idea/
+# Android (Capacitor) platform folder: generated in CI by `npx cap add android`
+android/
+*.apk
+*.aab

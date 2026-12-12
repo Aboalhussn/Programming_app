@@ -1,0 +1,79 @@
+import { motion } from 'framer-motion';
+import { ArrowRight, Code2, Lock, PenTool } from 'lucide-react';
+import { useApp } from '../store.jsx';
+import { useNav } from '../components/Nav.jsx';
+import { Screen } from '../components/UI.jsx';
+import ProgressRing, { Bar } from '../components/ProgressRing.jsx';
+import Icon from '../components/Icon.jsx';
+import { LANGS, TRACK_MAP, levelProgress, trackProgress, unitStatuses } from '../lib/tracks.js';
+import { sound } from '../lib/sound.js';
+
+function TrackBlock({ track, onOpen, accent, icon, title, sub, i }) {
+  const { t, progress } = useApp();
+  const pct = trackProgress(track, progress);
+  const st = unitStatuses(track, progress);
+  const done = st.filter((s) => s === 'done').length;
+  return (
+    <motion.button className={'path-card card ' + accent} onClick={onOpen} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}>
+      <div className="pc-top">
+        <span className={'pc-ic ' + accent}>{icon}</span>
+        <div className="pc-title">
+          <h2>{title}</h2>
+          <p>{sub}</p>
+        </div>
+        <ProgressRing value={pct} size={54} stroke={6} label={`${Math.round(pct * 100)}%`}>
+          <span className="ring-txt">{Math.round(pct * 100)}%</span>
+        </ProgressRing>
+      </div>
+      <div className="pc-levels">
+        {(track.levels || []).map((lv) => (
+          <div key={lv.id} className="pc-level">
+            <span>{t.x(lv.title)}</span>
+            <Bar value={levelProgress(track, lv.id, progress)} />
+          </div>
+        ))}
+      </div>
+      <div className="pc-foot">
+        <span className="muted sm">
+          {done}/{track.units.length} · {t('unitsCount', { n: track.units.length })}
+        </span>
+        <span className="link">
+          {pct > 0 ? t('continue') : t('start')} <ArrowRight size={14} className="flip-rtl" />
+        </span>
+      </div>
+    </motion.button>
+  );
+}
+
+export default function Paths() {
+  const { t, lang } = useApp();
+  const nav = useNav();
+  const go = (fn) => () => {
+    sound.tap();
+    fn();
+  };
+  return (
+    <Screen withBar className="paths">
+      <header className="page-head">
+        <h1 className="display sm">{t('pathsTitle')}</h1>
+        <p className="muted">{t('pathsSub')}</p>
+      </header>
+      <TrackBlock i={0} track={TRACK_MAP.uiux} accent="blue" icon={<PenTool size={24} />} title={t('uiuxCardTitle')} sub={t.x(TRACK_MAP.uiux.subtitle) || t('fromBeginnerPro')} onOpen={go(() => nav.push('track', { trackId: 'uiux' }))} />
+      <TrackBlock i={1} track={TRACK_MAP.react} accent="teal" icon={<Code2 size={24} />} title={t('progCardTitle') + ' · React'} sub={t.x(TRACK_MAP.react.subtitle) || t('fromBeginnerPro')} onOpen={go(() => nav.push('languages'))} />
+      <div className="sec-head">
+        <h2>{t('comingSoon')}</h2>
+      </div>
+      <div className="soon-row">
+        {LANGS.filter((l) => l.status !== 'active').map((l) => (
+          <div key={l.id} className="soon-chip card" aria-disabled="true">
+            <span className="soon-ic" style={{ '--lc': l.color }}>
+              <Icon name={l.icon} size={18} />
+            </span>
+            <span>{(lang === 'ar' && l.nameAr) || l.name}</span>
+            <Lock size={13} className="muted" />
+          </div>
+        ))}
+      </div>
+    </Screen>
+  );
+}
