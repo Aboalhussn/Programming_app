@@ -21,3 +21,9 @@ export const STR_SH = "'[^'\\n]*'|\"(?:\\\\.|[^\"\\\\\\n])*\"";
 
 export const COMMENT_HASH = '#.*$';
 export const COMMENT_SQL = '--.*$|\\/\\*[\\s\\S]*?\\*\\/';
+
+export const DART_KW =
+  'abstract|as|assert|async|await|base|break|case|catch|class|const|continue|covariant|default|deferred|do|dynamic|else|enum|export|extends|extension|external|factory|false|final|finally|for|Function|get|hide|if|implements|import|in|interface|is|late|library|mixin|new|null|of|on|operator|part|required|rethrow|return|sealed|set|show|static|super|switch|sync|this|throw|true|try|typedef|var|void|when|while|with|yield|int|double|num|String|bool|List|Map|Set|Future|Stream|Object|Never';
+// Dart strings: triple-quoted, raw r'...', normal single/double; ${...} may contain quotes ('${name ?? 'Guest'}')
+export const STR_DART =
+  "r?(?:'''[\\s\\S]*?'''|" + '"""[\\s\\S]*?"""|' + "'(?:\\\\.|\\$\\{[^}\\n]*\\}|[^'\\\\\\n])*'|" + '"(?:\\\\.|\\$\\{[^}\\n]*\\}|[^"\\\\\\n])*")';

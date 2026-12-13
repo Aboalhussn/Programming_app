@@ -1256,6 +1256,10 @@ form .btn {
   gap: 12px;
   padding-bottom: 90px;
 }
+/* a lone tile on the last row (7 languages → SQL) sits in the middle column, in LTR and RTL */
+.lang-grid > .lang-tile:last-child:nth-child(3n + 1) {
+  grid-column: 2;
+}
 .lang-tile {
   position: relative;
   display: flex;
@@ -1714,6 +1718,15 @@ form .btn {
   font-weight: 800;
   color: #fff;
   background: var(--primary);
+}
+/* long code identifiers in prose (Theme.of(context).textTheme.headlineSmall) must wrap, not widen the card */
+.point > div {
+  flex: 1;
+  min-width: 0;
+}
+.point p,
+.example p {
+  overflow-wrap: anywhere;
 }
 .point p {
   margin-top: 4px;

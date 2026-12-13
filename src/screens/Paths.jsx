@@ -8,6 +8,9 @@ import LangLogo from '../components/LangLogo.jsx';
 import { LANGS, PROG_LANGS, TRACK_MAP, levelProgress, trackProgress, unitStatuses } from '../lib/tracks.js';
 import { sound } from '../lib/sound.js';
 
+// languages listed but without a track yet (none today: all 7 are active) — the section is hidden when empty
+const SOON_LANGS = LANGS.filter((l) => !PROG_LANGS.includes(l));
+
 function TrackBlock({ track, onOpen, accent, icon, title, sub, i }) {
   const { t, progress } = useApp();
   const pct = trackProgress(track, progress);
@@ -71,20 +74,24 @@ export default function Paths() {
           onOpen={go(() => nav.push('track', { trackId: l.id }))}
         />
       ))}
-      <div className="sec-head">
-        <h2>{t('comingSoon')}</h2>
-      </div>
-      <div className="soon-row">
-        {LANGS.filter((l) => l.status !== 'active').map((l) => (
-          <div key={l.id} className="soon-chip card" aria-disabled="true">
-            <span className="soon-ic" style={{ '--lc': l.color }}>
-              <LangLogo lang={l} size={20} />
-            </span>
-            <span>{(lang === 'ar' && l.nameAr) || l.name}</span>
-            <Lock size={13} className="muted" />
+      {SOON_LANGS.length > 0 && (
+        <>
+          <div className="sec-head">
+            <h2>{t('comingSoon')}</h2>
           </div>
-        ))}
-      </div>
+          <div className="soon-row">
+            {SOON_LANGS.map((l) => (
+              <div key={l.id} className="soon-chip card" aria-disabled="true">
+                <span className="soon-ic" style={{ '--lc': l.color }}>
+                  <LangLogo lang={l} size={20} />
+                </span>
+                <span>{(lang === 'ar' && l.nameAr) || l.name}</span>
+                <Lock size={13} className="muted" />
+              </div>
+            ))}
+          </div>
+        </>
+      )}
     </Screen>
   );
 }

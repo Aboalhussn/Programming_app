@@ -1,8 +1,8 @@
 # SkillForge — Learn. Practice. Level Up.
 
-**SkillForge** is a Duolingo-style learning app for **UI/UX design** and **programming (React)**, in **English and Arabic** (full RTL). It runs as a PWA and as an Android APK (Capacitor).
+**SkillForge** is a Duolingo-style learning app for **UI/UX design** and **programming** (React, JavaScript + TypeScript, C#, Python, Flutter, Vue, SQL), in **English and Arabic** (full RTL). It runs as a PWA and as an Android APK (Capacitor).
 
-**SkillForge** تطبيق تعليمي بأسلوب Duolingo لتعلّم **تصميم UI/UX** و**البرمجة (React)** باللغتين **العربية والإنجليزية** (مع دعم كامل للاتجاه من اليمين لليسار). يعمل كتطبيق ويب PWA وكتطبيق أندرويد APK عبر Capacitor.
+**SkillForge** تطبيق تعليمي بأسلوب Duolingo لتعلّم **تصميم UI/UX** و**البرمجة** (React و JS + TS و C# و Python و Flutter و Vue و SQL) باللغتين **العربية والإنجليزية** (مع دعم كامل للاتجاه من اليمين لليسار). يعمل كتطبيق ويب PWA وكتطبيق أندرويد APK عبر Capacitor.
 
 ---
 
@@ -11,7 +11,7 @@
 | English | العربية |
 |---|---|
 | UI/UX path: 12 units, Beginner → Pro | مسار UI/UX: 12 وحدة من مبتدئ إلى محترف |
-| React path: 8 units, Beginner → Pro (other languages marked "Soon") | مسار React: 8 وحدات (بقية اللغات "قريبًا") |
+| 7 programming paths, 8 units each, Beginner → Pro: React, JavaScript + TypeScript, C# / ASP.NET, Python, Flutter (Dart), Vue.js, SQL | 7 مسارات برمجة، 8 وحدات لكل منها من مبتدئ إلى محترف: React و JavaScript + TypeScript و C# / ASP.NET و Python و Flutter (Dart) و Vue.js و SQL |
 | Each unit: lessons, 1–3 YouTube videos, a quiz, and a challenge | كل وحدة: دروس، 1–3 فيديوهات يوتيوب، اختبار، وتحدٍّ |
 | 5 quiz types: multiple choice, true/false, fill-in, drag-to-order, find-the-bug | 5 أنواع أسئلة: اختيار من متعدد، صح/خطأ، أكمل الفراغ، رتّب بالسحب، اكتشف الخطأ |
 | XP, daily goal, streak, badges, daily mix, review mistakes | نقاط XP، هدف يومي، سلسلة أيام، أوسمة، مزيج يومي، مراجعة الأخطاء |
@@ -91,7 +91,8 @@ App id: `com.mrhabzbz.skillforge` · `capacitor.config.json` → `webDir: dist`.
    ├─ components/             # BottomBar, Nav (router), Overlay (dialogs/toasts), VideoCard, CodeBlock, Avatar, Illustrations (flat SVG + background shapes)…
    ├─ screens/                # Splash, Auth, Home, Paths, TrackPath, Languages, Unit, Lesson, Quiz, Challenge,
    │                          # Quizzes, Progress, Profile, Settings
-   └─ data/                   # uiux.js, react.js, videos.js, tracks.js (content) + index.js (single import point)
+   └─ data/                   # uiux.js, react.js, jsts.js, csharp.js, python.js, flutter.js, vue.js, sql.js, videos*.js,
+                              # tracks.js (languages + tracks) + index.js (single import point)
 ```
 
 ## Progress rules / قواعد التقدّم

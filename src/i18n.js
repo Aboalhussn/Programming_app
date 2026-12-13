@@ -500,8 +500,8 @@ function wrapPiece(piece) {
     let m;
     if ((m = core.match(/^(?:[.,;:!?]+|[—–-])(?:\s+|$)/))) {
       pre += m[0]; core = core.slice(m[0].length); // ": setCount(...)", ". SELECT" — prose punctuation
-    } else if ((m = core.match(/(?:\s+[—–-]|[.,;!?‎])$/)) && !/\.\.\.$/.test(core)) {
-      post = m[0] + post; core = core.slice(0, -m[0].length); // sentence end / dash after the run
+    } else if ((m = core.match(/(?:\s+[—–-]|[.,!?‎])$/)) && !/\.\.\.$/.test(core)) {
+      post = m[0] + post; core = core.slice(0, -m[0].length); // sentence end / dash after the run (';' stays: Arabic prose uses '؛', so a Latin ';' is code)
     } else if (core.endsWith(':') && !/^(?:if|elif|else|for|while|def|class|with|try|except|finally|case|match|async)\b.*[\s(]/.test(core)) {
       post = ':' + post; core = core.slice(0, -1); // "SQL:", "(Hick):" — prose colon (keep it on Python headers like "def f():")
     } else if (core[0] === '"' && (core.split('"').length - 1) % 2) {
@@ -516,8 +516,19 @@ function wrapPiece(piece) {
   if (!/[A-Za-z0-9]/.test(core) || /^[A-Za-z0-9]+(?: [A-Za-z0-9]+)*$/.test(core) || (core.split('"').length - 1) % 2) return pre + core + post;
   return pre + LRI + core + PDI + post;
 }
+// Operator-only runs between Arabic words ("~/", "??=", "?.", "<=", "=>", "/* */") have no letters, but in
+// RTL their characters are reordered and < > mirrored ("~/" shows as "/~"). Each operator token is isolated
+// on its own (prose punctuation after it stays outside), so a list like "== != <=" keeps the RTL reading order.
+const OP_TOKEN = /[~=<>&|^*\/+%!?.:-]*[~=<>&|^*\/+%][~=<>&|^*\/+%!?.:-]*|\?\./g;
+const isolateOps = (seg) =>
+  seg.replace(OP_TOKEN, (tok) => {
+    if (tok === '?.') return LRI + tok + PDI;
+    const m = tok.match(/^(.*[~=<>&|^*\/+%])([.,;:]*)$/);
+    return m ? LRI + m[1] + PDI + m[2] : tok;
+  });
 function isolateRun(seg) {
-  if (!/[A-Za-z0-9]/.test(seg) || /_{3,}/.test(seg)) return seg;
+  if (/_{3,}/.test(seg)) return seg;
+  if (!/[A-Za-z0-9]/.test(seg)) return isolateOps(seg);
   // brackets without a partner inside the run belong to the surrounding Arabic, e.g. "(indentation، …)":
   // keep them outside and isolate the pieces between them
   const stack = [];

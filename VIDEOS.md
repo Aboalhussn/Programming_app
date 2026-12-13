@@ -198,3 +198,75 @@ Source file: `src/data/videos3.js` (`VIDEOS3`). Checked by `node scripts/verify-
 - **py7:** the Corey Schafer Flask series is from 2018 (Flask 1.x). The concepts still apply. JSON APIs have no dedicated video.
 - **py8:** covers pytest, uv and asyncio. Logging, packaging and deployment have no video.
 - **Recency:** most Corey Schafer basics videos predate Python 3.12. The Bro Code course, ArjanCodes uv video, Tech With Tim pytest video and Corey Schafer AsyncIO video are recent.
+
+## Vue and Flutter
+
+Source file: `src/data/videos4.js` (`VIDEOS4`). Checked by `node scripts/verify-videos.mjs`.
+
+| Unit | Video title | Channel | Link | How verified |
+|---|---|---|---|---|
+| vu1 Vue Basics | Vue.js Explained in 100 Seconds | Fireship | https://www.youtube.com/watch?v=nhBVL41-_Cw | oEmbed title + author_name (video agent) |
+| vu1 Vue Basics | The Best way to learn Vue in 2025 - CRASH COURSE | Vue Mastery | https://www.youtube.com/watch?v=s9URD3PefTk | oEmbed title + author_name (video agent) |
+| vu1 Vue Basics | Vue JS 3 Tutorial for Beginners #1 - Introduction | Net Ninja | https://www.youtube.com/watch?v=YrxBCBibVo0 | oEmbed title + author_name (video agent) |
+| vu2 Reactivity & Rendering | Vue JS 3 Tutorial for Beginners #3 - Vue.js Basics (part 2) | Net Ninja | https://www.youtube.com/watch?v=CYPZBK8zUik | oEmbed title + author_name (video agent) |
+| vu2 Reactivity & Rendering | Vue JS 3 Tutorial for Beginners #10 - The Composition API (part 1) | Net Ninja | https://www.youtube.com/watch?v=V-kxBWcPJfo | oEmbed title + author_name (video agent) |
+| vu2 Reactivity & Rendering | Vue JS 3 Tutorial for Beginners #7 - Forms & Inputs | Net Ninja | https://www.youtube.com/watch?v=ixOcve5PX-Q | oEmbed title + author_name (video agent) |
+| vu3 Components | Vue JS 3 Tutorial for Beginners #4 - The Vue CLI & Bigger Projects (part 1) | Net Ninja | https://www.youtube.com/watch?v=GWRvrSqnFbM | oEmbed title + author_name (video agent) |
+| vu3 Components | Vue JS 3 Tutorial for Beginners #5 - The Vue CLI & Bigger Projects (part 2) | Net Ninja | https://www.youtube.com/watch?v=KM1U6DqZf8M | oEmbed title + author_name (video agent) |
+| vu3 Components | Vue Slots Simplified | LearnVue | https://www.youtube.com/watch?v=orGcdmCRCc0 | oEmbed title + author_name (video agent) |
+| vu4 Composition API in depth | Vue 3 Lifecycle Hooks Simplified | LearnVue | https://www.youtube.com/watch?v=xefB0ndqK0Y | oEmbed title + author_name (video agent) |
+| vu4 Composition API in depth | Vue 3 Watch vs WatchEffect! Watch OUT, you'll probably get this wrong! | Program With Erik | https://www.youtube.com/watch?v=QkadKspKoJo | oEmbed title + author_name (video agent) |
+| vu4 Composition API in depth | Vue JS 3 Tutorial for Beginners #11 - The Composition API (part 2) | Net Ninja | https://www.youtube.com/watch?v=0FwBjPeLqQ8 | oEmbed title + author_name (video agent) |
+| vu5 Routing with Vue Router | Vue JS 3 Tutorial for Beginners #8 - The Vue Router | Net Ninja | https://www.youtube.com/watch?v=juocv4AtrHo | oEmbed title + author_name (video agent) |
+| vu5 Routing with Vue Router | Vue.js Crash Course | Traversy Media | https://www.youtube.com/watch?v=VeNfHj6MhgA | oEmbed title + author_name (video agent) |
+| vu6 State & Data | Pinia Crash Course #1 - What is Pinia? | Net Ninja | https://www.youtube.com/watch?v=u0B9dysw29A | oEmbed title + author_name (video agent) |
+| vu6 State & Data | Vue State Management Pinia Crash Course - Pinia Tutorial Vue.js 3 | Program With Erik | https://www.youtube.com/watch?v=Ok6vO98RV_Q | oEmbed title + author_name (video agent) |
+| vu6 State & Data | An Easy Vue 3 Skeleton Loading Screen with Suspense | LearnVue | https://www.youtube.com/watch?v=2-jQ1v6X7vA | oEmbed title + author_name (video agent) |
+| vu7 TypeScript & Testing | Vue 3 TypeScript Crash Course 2023 | Program With Erik | https://www.youtube.com/watch?v=vf84v0e4q3Q | oEmbed title + author_name (video agent) |
+| vu7 TypeScript & Testing | Vue 3 with TypeScript Tutorial #3 - Composition API & TypeScript | Net Ninja | https://www.youtube.com/watch?v=H-hXNym2CK8 | oEmbed title + author_name (video agent) |
+| vu7 TypeScript & Testing | Learn Vitest and Testing Library In 40 Minutes | Program With Erik | https://www.youtube.com/watch?v=FJRuG85tXV0 | oEmbed title + author_name (video agent) |
+| vu8 Production & Nuxt | Nuxt in 100 Seconds | Fireship | https://www.youtube.com/watch?v=dCxSsr5xuL8 | oEmbed title + author_name (video agent) |
+| vu8 Production & Nuxt | Nuxt 3 Crash Course #1 - What is Nuxt? | Net Ninja | https://www.youtube.com/watch?v=GBdO5myZNsQ | oEmbed title + author_name (video agent) |
+| vu8 Production & Nuxt | Nuxt 3 Crash Course #8 - Fetching Data | Net Ninja | https://www.youtube.com/watch?v=tGhMaMIYRiI | oEmbed title + author_name (video agent) |
+| fl1 Dart Basics | Dart in 100 Seconds | Fireship | https://www.youtube.com/watch?v=NrO0CJCbYLA | oEmbed title + author_name (video agent) |
+| fl1 Dart Basics | Dart Programming Tutorial - Full Course | freeCodeCamp.org | https://www.youtube.com/watch?v=Ej_Pcr4uC2Q | oEmbed title + author_name (video agent) |
+| fl1 Dart Basics | Dart Crash Course #5 - Lists & Sets | Net Ninja | https://www.youtube.com/watch?v=OjX0lOCn-8Q | oEmbed title + author_name (video agent) |
+| fl2 Dart OOP & Async | Dart Crash Course #8 - Classes | Net Ninja | https://www.youtube.com/watch?v=R5wAK_kgqjo | oEmbed title + author_name (video agent) |
+| fl2 Dart OOP & Async | Patterns #DecodingFlutter | Flutter | https://www.youtube.com/watch?v=aLvlqD4QS7Y | oEmbed title + author_name (video agent) |
+| fl2 Dart OOP & Async | Async/Await - Flutter in Focus | Flutter | https://www.youtube.com/watch?v=SmTCmDMi4BY | oEmbed title + author_name (video agent) |
+| fl3 Flutter Basics | Flutter in 100 seconds | Fireship | https://www.youtube.com/watch?v=lHhRhPV--G0 | oEmbed title + author_name (video agent) |
+| fl3 Flutter Basics | Flutter Crash Course #4 - Making a New Flutter Project | Net Ninja | https://www.youtube.com/watch?v=adNHZVBd284 | oEmbed title + author_name (video agent) |
+| fl3 Flutter Basics | Flutter Crash Course #6 - Widgets | Net Ninja | https://www.youtube.com/watch?v=L0izVqsaxLI | oEmbed title + author_name (video agent) |
+| fl4 Layouts | Flutter Crash Course #11 - Columns | Net Ninja | https://www.youtube.com/watch?v=dLnwHbbhABE | oEmbed title + author_name (video agent) |
+| fl4 Layouts | ListView (Flutter Widget of the Week) | Flutter | https://www.youtube.com/watch?v=KJpkjHGiI5A | oEmbed title + author_name (video agent) |
+| fl4 Layouts | LayoutBuilder (Flutter Widget of the Week) | Google for Developers | https://www.youtube.com/watch?v=IYDVcriKjsw | oEmbed title + author_name (video agent) |
+| fl5 Interactivity & State | Flutter Crash Course #16 - Stateful Widgets | Net Ninja | https://www.youtube.com/watch?v=Ab6TWjayrR0 | oEmbed title + author_name (video agent) |
+| fl5 Interactivity & State | Flutter Forms Tutorial #2 - TextField Widget | Net Ninja | https://www.youtube.com/watch?v=2QxzqkLzAG8 | oEmbed title + author_name (video agent) |
+| fl5 Interactivity & State | GestureDetector (Widget of the Week) | Flutter | https://www.youtube.com/watch?v=WhVXkCFPmK4 | oEmbed title + author_name (video agent) |
+| fl6 Navigation & Theming | Flutter Tutorial - How To Navigate to New Screen and Back \| Navigator Push/Pop Routes | HeyFlutter․com | https://www.youtube.com/watch?v=yuGaEsLRB38 | oEmbed title + author_name (video agent) |
+| fl6 Navigation & Theming | How to Build a Bottom Navigation Bar with Nested Routes Using Flutter Go Router | HeyFlutter․com | https://www.youtube.com/watch?v=S8juKcQRyNI | oEmbed title + author_name (video agent) |
+| fl6 Navigation & Theming | LIGHT ☀️🌘 DARK mode • Flutter Tutorial📱 | Mitch Koko | https://www.youtube.com/watch?v=-jdtfJe_sII | oEmbed title + author_name (video agent) |
+| fl7 State Management & Data | Flutter Riverpod 2 Tutorial for Beginners \| Riverpod Generator | Rivaan Ranawat | https://www.youtube.com/watch?v=pwflXIA-6YQ | oEmbed title + author_name (video agent) |
+| fl7 State Management & Data | Flutter Tutorial - FutureBuilder - Load JSON From Network & Local | HeyFlutter․com | https://www.youtube.com/watch?v=Rlf5q2EGHzc | oEmbed title + author_name (video agent) |
+| fl7 State Management & Data | shared_preferences (Package of the Week) | Flutter | https://www.youtube.com/watch?v=sa_U0jffQII | oEmbed title + author_name (video agent) |
+| fl8 Production Flutter | Flutter Testing For Beginners - The Ultimate Guide | Robert Brunhage | https://www.youtube.com/watch?v=RDY6UYh-nyg | oEmbed title + author_name (video agent) |
+| fl8 Production Flutter | Get to know Firebase for Flutter \| Workshop | Firebase | https://www.youtube.com/watch?v=4wunbF29Kkg | oEmbed title + author_name (video agent) |
+| fl8 Production Flutter | Flutter Tutorial - How To Publish Flutter App On Play Store [2024] Build, Release & Deploy App | HeyFlutter․com | https://www.youtube.com/watch?v=g0GNuoCOtaQ | oEmbed title + author_name (video agent) |
+
+### Known gaps / compromises (Vue + Flutter)
+- **Recency (Vue):** the Net Ninja "Vue JS 3 Tutorial for Beginners" series (vu1-vu5) is from 2020-2021. It uses the Vue CLI and `setup()` instead of create-vue/Vite and `<script setup>`. The concepts are the same. The Vue Mastery 2025 crash course (vu1) and the Traversy Media crash course (vu5, Vite) are the up-to-date ones.
+- **vu3:** provide/inject and `v-model` on components (`defineModel`) have no video. Every famous-channel candidate found was from a channel not on the approved list (e.g. Andre Madarang, Justin Brooks, KoderHQ), so they were left out.
+- **vu4:** template refs and composables have no dedicated video. Net Ninja #11 shows reusable composition functions. A Laracasts "Composables Example" episode was confirmed but not used.
+- **vu5:** only 2 videos, and navigation guards and lazy-loaded routes have no dedicated video. Every guard/lazy-loading video found was from an obscure channel (Tony Xhepa, Build to Learn, Learning with Rodo). The Traversy Media crash course is a full course, and its router section is the relevant part.
+- **vu6:** error handling has no video. Async components are shown only through Suspense (LearnVue).
+- **vu7:** there is no dedicated Vue Test Utils video. The Program With Erik Vitest video uses Testing Library. A "Vitest Crash Course" (qtm3wjM2eGI) turned out to be a re-upload of Web Dev Simplified, so it was dropped.
+- **vu8:** performance and build/deploy have no video. The unit covers Nuxt only (intro, file routing, `useFetch`/data fetching).
+- **fl1:** null safety has no dedicated video. The freeCodeCamp Dart course and Fireship's 100 seconds cover it.
+- **fl2:** mixins, records and Streams have no separate video because the unit is capped at 3. Flutter's "Records (Technique of the Week)" (r9asTZYLjF0), "Dart Futures - Flutter in Focus" (OTS-ap9_aXc) and "Dart Streams - Flutter in Focus" (nQBpOIHE4eE) were all oEmbed-confirmed and can be swapped in.
+- **fl4:** Stack (liEGSeD3Zt8, Flutter) and Expanded (_rnZaagadyo, Google for Developers) Widget of the Week videos were confirmed but left out because of the 3-video cap. GridView has no video.
+- **fl5:** form validation has no dedicated video. Net Ninja's Flutter Forms series covers TextField and user input.
+- **fl6:** Material 3 theming is only covered by the Mitch Koko light/dark mode video. Flutter's "Material 3 from design to deployment" (7nrhTdS7dHg) was confirmed and is an alternative.
+- **fl7:** Provider has no video (the unit uses Riverpod). The HeyFlutter FutureBuilder video covers HTTP + JSON loading.
+- **fl8:** animations have no video because the unit is capped at 3 (testing, Firebase, release). The Firebase workshop is long-form.
+- **Channel name:** the HeyFlutter channel name is `HeyFlutter․com` with U+2024 (one-dot leader), not an ASCII period. videos4.js stores it as `'HeyFlutter․com'` so the verify script's channel check matches.
+- **Widget of the Week:** some Widget of the Week videos now report `Google for Developers` as author and others report `Flutter`. Each entry stores the author oEmbed returned.

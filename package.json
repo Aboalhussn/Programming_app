@@ -2,7 +2,7 @@
   "name": "skillforge",
   "private": true,
   "version": "1.0.0",
-  "description": "SkillForge — learn UI/UX and React, Duolingo-style (EN/AR).",
+  "description": "SkillForge — learn UI/UX and programming (React, JS + TS, C#, Python, Flutter, Vue, SQL), Duolingo-style (EN/AR).",
   "type": "module",
   "scripts": {
     "dev": "vite",
