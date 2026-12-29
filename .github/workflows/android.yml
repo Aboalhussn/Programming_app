@@ -43,6 +43,9 @@ jobs:
         run: |
           if [ ! -d android ]; then npx cap add android; fi
 
+      - name: Portrait lock + landscape full-screen video
+        run: node scripts/patch-android.mjs
+
       - name: Generate Android app icon + splash from resources/
         run: npx capacitor-assets generate --android --iconBackgroundColor '#1D5CF5' --iconBackgroundColorDark '#0B2FA8' --splashBackgroundColor '#EEF4FF' --splashBackgroundColorDark '#070F24'
 

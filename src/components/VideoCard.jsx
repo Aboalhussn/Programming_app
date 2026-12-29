@@ -87,7 +87,7 @@ export default function VideoCard({ video, index = 0 }) {
               onLoad={onFrameLoad}
               src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}?enablejsapi=1&rel=0&modestbranding=1&playsinline=1&autoplay=1`}
               title={video.title}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allow="fullscreen; accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             />
           )}
