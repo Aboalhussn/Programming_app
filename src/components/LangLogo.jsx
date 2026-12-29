@@ -7,10 +7,15 @@ import vue from 'devicon/icons/vuejs/vuejs-original.svg';
 import python from 'devicon/icons/python/python-original.svg';
 import flutter from 'devicon/icons/flutter/flutter-original.svg';
 import postgresql from 'devicon/icons/postgresql/postgresql-original.svg';
+import linux from 'devicon/icons/linux/linux-original.svg';
+import docker from 'devicon/icons/docker/docker-original.svg';
+import kubernetes from 'devicon/icons/kubernetes/kubernetes-original.svg';
+import redhat from 'devicon/icons/redhat/redhat-original.svg';
 import Icon from './Icon.jsx';
 
 // JS + TS uses the TypeScript logo; SQL has no official logo, so the course's main database (PostgreSQL) is shown.
-const LOGOS = { react, jsts: typescript, csharp, vue, python, flutter, sql: postgresql };
+// DevOps: Tux for Linux & RHCSA; OpenShift is a Red Hat product, so it uses the Red Hat logo.
+const LOGOS = { react, jsts: typescript, csharp, vue, python, flutter, sql: postgresql, linux, docker, kubernetes, openshift: redhat };
 
 export const hasLogo = (id) => !!LOGOS[id];
 

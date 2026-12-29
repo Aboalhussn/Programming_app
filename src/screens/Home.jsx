@@ -6,9 +6,9 @@ import { Screen } from '../components/UI.jsx';
 import Logo from '../components/Logo.jsx';
 import Avatar from '../components/Avatar.jsx';
 import ProgressRing, { Bar } from '../components/ProgressRing.jsx';
-import { LaptopIllustration, PenIllustration } from '../components/Illustrations.jsx';
+import { LaptopIllustration, PenIllustration, ServerIllustration } from '../components/Illustrations.jsx';
 import Icon from '../components/Icon.jsx';
-import { PROG_TRACKS, getTrack, getUnit, trackProgress } from '../lib/tracks.js';
+import { PROG_TRACKS, DEVOPS_TRACKS, getTrack, getUnit, trackProgress } from '../lib/tracks.js';
 import { sound } from '../lib/sound.js';
 
 const fade = (i) => ({ initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { delay: 0.04 * i, duration: 0.35 } });
@@ -23,6 +23,8 @@ export default function Home({ reminder }) {
   // programming card: average over the languages the learner has started
   const progStarted = PROG_TRACKS.map((tr) => trackProgress(tr, progress)).filter((p) => p > 0);
   const progPct = progStarted.length ? progStarted.reduce((a, b) => a + b, 0) / progStarted.length : 0;
+  const devStarted = DEVOPS_TRACKS.map((tr) => trackProgress(tr, progress)).filter((p) => p > 0);
+  const devPct = devStarted.length ? devStarted.reduce((a, b) => a + b, 0) / devStarted.length : 0;
   const lastUnit = last && getUnit(last.trackId, last.unitId);
   const first = (user?.name || '').split(' ')[0];
 
@@ -113,13 +115,28 @@ export default function Home({ reminder }) {
         </span>
       </motion.button>
 
-      <motion.div className="sec-head" {...fade(5)}>
+      <motion.button className="track-card card devops" onClick={open(() => nav.push('languages', { section: 'devops' }))} {...fade(5)}>
+        <span className="tc-art"><ServerIllustration size={92} /></span>
+        <div className="tc-body">
+          <h2>{t('devopsCardTitle')}</h2>
+          <p>{t('devopsCardSub')}</p>
+          <div className="tc-prog">
+            <Bar value={devPct} color="linear-gradient(90deg,#6366F1,#2563EB)" />
+            <span>{Math.round(devPct * 100)}%</span>
+          </div>
+        </div>
+        <span className="round-arrow" aria-hidden="true">
+          <ArrowRight size={18} className="flip-rtl" />
+        </span>
+      </motion.button>
+
+      <motion.div className="sec-head" {...fade(6)}>
         <h2>{t('continueTitle')}</h2>
         <button className="link" onClick={open(() => nav.tab('progress'))}>
           {t('seeAll')} <ArrowRight size={14} className="flip-rtl" />
         </button>
       </motion.div>
-      <motion.section {...fade(6)}>
+      <motion.section {...fade(7)}>
         {lastUnit ? (
           <button className="continue card" onClick={open(() => nav.push('unit', { trackId: last.trackId, unitId: last.unitId }))}>
             <span className="unit-ic">

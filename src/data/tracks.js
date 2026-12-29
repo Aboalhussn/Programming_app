@@ -8,6 +8,10 @@ import { PYTHON } from './python.js';
 import { SQL } from './sql.js';
 import { VUE } from './vue.js';
 import { FLUTTER } from './flutter.js';
+import { DOCKER } from './docker.js';
+import { OPENSHIFT } from './openshift.js';
+import { KUBERNETES } from './kubernetes.js';
+import { LINUX } from './linux.js';
 
 // Active languages first (selectable), then the "Soon" ones.
 export const LANGUAGES = [
@@ -26,10 +30,23 @@ export const LANGUAGES = [
   { id: 'sql', name: 'SQL', status: 'active', color: '#F29111', icon: 'Database',
     desc: { en: 'Queries, joins, indexes and database design', ar: 'الاستعلامات والربط والفهارس وتصميم قواعد البيانات' } },
 ];
+// DevOps section (third section next to Design and Programming), in the recommended learning order.
+// status flips to 'active' once the track's data file is wired into TRACKS below.
+export const DEVOPS = [
+  { id: 'linux', name: 'Linux & RHCSA', status: 'active', color: '#EE0000', icon: 'Terminal',
+    desc: { en: 'The Linux command line up to RHCSA level', ar: 'سطر أوامر Linux حتى مستوى شهادة RHCSA' } },
+  { id: 'docker', name: 'Docker', status: 'active', color: '#2496ED', icon: 'Boxes',
+    desc: { en: 'Containers, images, Compose and CI', ar: 'الحاويات والصور و Compose والتكامل المستمر' } },
+  { id: 'kubernetes', name: 'Kubernetes', status: 'active', color: '#326CE5', icon: 'Network',
+    desc: { en: 'Orchestrating containers at scale', ar: 'إدارة الحاويات على نطاق واسع' } },
+  { id: 'openshift', name: 'OpenShift', status: 'active', color: '#CC0000', icon: 'Server',
+    desc: { en: "Red Hat's enterprise Kubernetes platform", ar: 'منصة Kubernetes للشركات من Red Hat' } },
+];
+
 // `name` stays a plain string (data contract); `nameAr` is set only where the Arabic name differs.
 // Helper for UIs that want a localized name:
 export const langName = (l, lang) => (lang === 'ar' && l.nameAr) || l.name;
 
-export const TRACKS = { uiux: UIUX, react: REACT, jsts: JSTS, csharp: CSHARP, python: PYTHON, sql: SQL, vue: VUE, flutter: FLUTTER };
+export const TRACKS = { uiux: UIUX, react: REACT, jsts: JSTS, csharp: CSHARP, python: PYTHON, sql: SQL, vue: VUE, flutter: FLUTTER, docker: DOCKER, openshift: OPENSHIFT, kubernetes: KUBERNETES, linux: LINUX };
 
-export { UIUX, REACT, JSTS, CSHARP, PYTHON, SQL, VUE, FLUTTER };
+export { UIUX, REACT, JSTS, CSHARP, PYTHON, SQL, VUE, FLUTTER, DOCKER, OPENSHIFT, KUBERNETES, LINUX };

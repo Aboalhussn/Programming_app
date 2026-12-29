@@ -5,7 +5,7 @@ import { useNav } from '../components/Nav.jsx';
 import { Screen } from '../components/UI.jsx';
 import ProgressRing, { Bar } from '../components/ProgressRing.jsx';
 import LangLogo from '../components/LangLogo.jsx';
-import { LANGS, PROG_LANGS, TRACK_MAP, levelProgress, trackProgress, unitStatuses } from '../lib/tracks.js';
+import { LANGS, PROG_LANGS, DEVOPS_TOOLS, TRACK_MAP, levelProgress, trackProgress, unitStatuses } from '../lib/tracks.js';
 import { sound } from '../lib/sound.js';
 
 // languages listed but without a track yet (none today: all 7 are active) — the section is hidden when empty
@@ -70,6 +70,18 @@ export default function Paths() {
           accent="logo"
           icon={<LangLogo lang={l} size={30} />}
           title={t('progCardTitle') + ' · ' + ((lang === 'ar' && l.nameAr) || l.name)}
+          sub={t.x(TRACK_MAP[l.id].subtitle) || t('fromBeginnerPro')}
+          onOpen={go(() => nav.push('track', { trackId: l.id }))}
+        />
+      ))}
+      {DEVOPS_TOOLS.map((l, i) => (
+        <TrackBlock
+          key={l.id}
+          i={PROG_LANGS.length + i + 1}
+          track={TRACK_MAP[l.id]}
+          accent="logo"
+          icon={<LangLogo lang={l} size={30} />}
+          title={t('devopsCardTitle') + ' · ' + ((lang === 'ar' && l.nameAr) || l.name)}
           sub={t.x(TRACK_MAP[l.id].subtitle) || t('fromBeginnerPro')}
           onOpen={go(() => nav.push('track', { trackId: l.id }))}
         />

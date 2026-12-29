@@ -1,15 +1,20 @@
-import { LANGUAGES, TRACKS } from '../data/index.js';
+import { LANGUAGES, DEVOPS, TRACKS } from '../data/index.js';
 
 const safeTrack = (t, id) => ({ id, title: { en: id }, subtitle: { en: '' }, levels: [], units: [], ...(t || {}) });
 export const LANGS = Array.isArray(LANGUAGES) ? LANGUAGES : [];
 // Programming languages that have a full track (status 'active' and data present)
 export const PROG_LANGS = LANGS.filter((l) => l.status === 'active' && TRACKS?.[l.id]);
+// DevOps tools (Linux, Docker, Kubernetes, OpenShift) — same shape as LANGS
+export const DEVOPS_LIST = Array.isArray(DEVOPS) ? DEVOPS : [];
+export const DEVOPS_TOOLS = DEVOPS_LIST.filter((l) => l.status === 'active' && TRACKS?.[l.id]);
 export const TRACK_MAP = Object.fromEntries(
-  ['uiux', ...PROG_LANGS.map((l) => l.id)].map((id) => [id, safeTrack(TRACKS?.[id], id)]),
+  ['uiux', ...PROG_LANGS.map((l) => l.id), ...DEVOPS_TOOLS.map((l) => l.id)].map((id) => [id, safeTrack(TRACKS?.[id], id)]),
 );
 export const TRACK_LIST = Object.values(TRACK_MAP);
 export const PROG_TRACKS = PROG_LANGS.map((l) => TRACK_MAP[l.id]);
-export const langOf = (trackId) => LANGS.find((l) => l.id === trackId) || null;
+export const DEVOPS_TRACKS = DEVOPS_TOOLS.map((l) => TRACK_MAP[l.id]);
+export const langOf = (trackId) => LANGS.find((l) => l.id === trackId) || DEVOPS_LIST.find((l) => l.id === trackId) || null;
+export const sectionOf = (trackId) => (trackId === 'uiux' ? 'design' : DEVOPS_LIST.some((l) => l.id === trackId) ? 'devops' : 'programming');
 export const getTrack = (id) => TRACK_MAP[id] || null;
 export const getUnit = (trackId, unitId) => getTrack(trackId)?.units?.find((u) => u.id === unitId) || null;
 export const trackOfUnit = (unitId) => TRACK_LIST.find((t) => t.units.some((u) => u.id === unitId)) || null;
