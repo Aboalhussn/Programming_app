@@ -9,11 +9,46 @@ import CodeBlock from '../components/CodeBlock.jsx';
 import { getTrack, getUnit } from '../lib/tracks.js';
 import { sound } from '../lib/sound.js';
 import { haptic } from '../lib/haptics.js';
+import useIsDesktop from '../lib/useIsDesktop.js';
+
+// Desktop: the unit's lessons beside the text, so moving between them needs no trip back
+function LessonOutline({ track, unit, current }) {
+  const { t, progress } = useApp();
+  const nav = useNav();
+  return (
+    <nav className="lesson-outline" aria-label={t.x(unit.title)}>
+      <h2 className="label-sm">{t('tabLessons')}</h2>
+      <ol>
+        {unit.lessons.map((l, k) => {
+          const on = l.id === current.id;
+          const done = !!progress.lessons[l.id];
+          return (
+            <li key={l.id}>
+              <button
+                className={'lo-item' + (on ? ' on' : '') + (done ? ' done' : '')}
+                aria-current={on ? 'page' : undefined}
+                onClick={() => {
+                  if (on) return;
+                  sound.tap();
+                  nav.replace('lesson', { trackId: track.id, unitId: unit.id, lessonId: l.id });
+                }}
+              >
+                <span className="lo-n">{done ? <CheckCircle2 size={17} /> : k + 1}</span>
+                <span>{t.x(l.title)}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
 
 export default function Lesson({ params }) {
   const { t, progress, completeLesson, setLast } = useApp();
   const nav = useNav();
   const ui = useUI();
+  const desk = useIsDesktop();
   const track = getTrack(params.trackId);
   const unit = getUnit(params.trackId, params.unitId);
   const lesson = unit?.lessons.find((l) => l.id === params.lessonId);
@@ -21,6 +56,7 @@ export default function Lesson({ params }) {
   const points = (lesson && t.x(lesson.points)) || [];
   const done = !!progress.lessons[lesson?.id];
   const [shown, setShown] = useState(done ? points.length : 1);
+  const prevShown = useRef(shown);
   const endRef = useRef(null);
   const scroller = useRef(null);
 
@@ -30,10 +66,18 @@ export default function Lesson({ params }) {
   }, [lesson?.id]);
 
   useEffect(() => {
+    const from = prevShown.current;
+    prevShown.current = shown;
     if (shown > 1 && scroller.current) {
       const el = scroller.current;
+      if (desk) {
+        // tall window: bring the first new point into view instead of jumping to the very end
+        if (shown > from) requestAnimationFrame(() => el.querySelectorAll('.point')[from]?.scrollIntoView({ block: shown - from > 1 ? 'start' : 'center', behavior: 'smooth' }));
+        return;
+      }
       requestAnimationFrame(() => el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shown]);
 
   if (!lesson) return null;
@@ -53,6 +97,7 @@ export default function Lesson({ params }) {
       <div className="lesson-progress" aria-hidden="true">
         <span style={{ width: `${(Math.min(shown, points.length) / Math.max(1, points.length)) * 100}%` }} />
       </div>
+      {desk && <LessonOutline track={track} unit={unit} current={lesson} />}
       <header className="lesson-head">
         <h1 className="display sm">{t.x(lesson.title)}</h1>
         <p className="muted sm">

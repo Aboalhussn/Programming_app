@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, Reorder, motion, useDragControls } from 'framer-motion';
 import { ArrowDown, ArrowRight, ArrowUp, Check, CheckCircle2, GripVertical, RotateCcw, Sparkles, X, XCircle } from 'lucide-react';
 import { useApp } from '../store.jsx';
@@ -9,6 +9,7 @@ import { Confetti, TrophyIllustration } from '../components/Illustrations.jsx';
 import { TRACK_LIST, getTrack, getUnit, questionsOf } from '../lib/tracks.js';
 import { sound } from '../lib/sound.js';
 import { haptic } from '../lib/haptics.js';
+import useIsDesktop from '../lib/useIsDesktop.js';
 
 function shuffle(a) {
   const r = [...a];
@@ -85,6 +86,7 @@ function isCodeAnswer(q) {
 /* ---------- question type views ---------- */
 function MCQ({ q, answer, setAnswer, locked }) {
   const { t } = useApp();
+  const desk = useIsDesktop();
   const opts = t.x(q.options) || [];
   const neutral = Array.isArray(q.options);
   return (
@@ -93,7 +95,7 @@ function MCQ({ q, answer, setAnswer, locked }) {
         const state = locked ? (k === q.answer ? ' right' : k === answer ? ' wrong' : '') : '';
         return (
           <button key={k} role="radio" aria-checked={answer === k} disabled={locked} className={'opt' + (answer === k ? ' sel' : '') + state} onClick={() => setAnswer(k)}>
-            <span className="opt-k">{String.fromCharCode(65 + k)}</span>
+            <span className="opt-k">{desk ? k + 1 : String.fromCharCode(65 + k)}</span>
             <span className={'opt-t' + (neutral ? ' mono-ish' : '')} dir={neutral || !/[\u0600-\u06FF]/.test(o) ? 'auto' : undefined}>
               {o}
             </span>
@@ -244,6 +246,7 @@ export default function Quiz({ params }) {
   const { t, progress, recordQuiz } = app;
   const nav = useNav();
   const ui = useUI();
+  const desk = useIsDesktop();
   const [seed, setSeed] = useState(0);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const session = useMemo(() => buildSession(params, progress), [seed]);
@@ -256,13 +259,15 @@ export default function Quiz({ params }) {
   const unit = params.mode === 'unit' ? getUnit(params.trackId, params.unitId) : null;
   const title = unit ? t.x(unit.title) : params.mode === 'review' ? t('reviewMistakes') : t('dailyMix');
 
-  const confirmQuit = useCallback(async () => {
+  // `go`: where to jump after leaving (sidebar); without it we just step back
+  const confirmQuit = useCallback(async (go) => {
+    const exit = typeof go === 'function' ? go : nav.forceBack;
     if (phase === 'results' || (idx === 0 && phase === 'answer' && answer == null)) {
-      nav.forceBack();
+      exit();
       return;
     }
     const ok = await ui.confirm({ title: t('quitQuiz'), message: t('quitQuizMsg'), confirmLabel: t('quit'), cancelLabel: t('keepPlaying'), danger: true });
-    if (ok) nav.forceBack();
+    if (ok) exit();
   }, [phase, idx, answer, nav, ui, t]);
 
   useEffect(() => {
@@ -270,6 +275,15 @@ export default function Quiz({ params }) {
     else nav.setGuard(null);
     return () => nav.setGuard(null);
   }, [confirmQuit, phase, nav]);
+
+  // Desktop keyboard: 1-9 choose an answer, Enter checks / continues
+  const keyRef = useRef(null);
+  useEffect(() => {
+    if (!desk) return undefined;
+    const onKey = (e) => keyRef.current?.(e);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [desk]);
 
   if (!session.length) {
     return (
@@ -329,6 +343,37 @@ export default function Quiz({ params }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session]);
 
+  keyRef.current = (e) => {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || phase === 'results') return;
+    const el = e.target;
+    if (el?.closest?.('input, textarea, select, [contenteditable="true"]') || document.querySelector('.scrim')) return;
+    if (e.key === 'Enter') {
+      const btn = el?.closest?.('button, a');
+      const inAnswers = btn?.closest('.opts, .tf, .chips, .bug-code');
+      const staleNext = phase === 'answer' && btn?.closest('.feedback'); // the "Next" button while it slides away
+      if (e.repeat) e.preventDefault();
+      else if (!btn || inAnswers || staleNext) {
+        e.preventDefault();
+        if (phase === 'feedback') next();
+        else if (answered) check();
+      }
+      return; // any other focused button keeps its own Enter
+    }
+    // by physical key, so an Arabic keyboard layout works too
+    const n = /^(?:Digit|Numpad)([1-9])$/.exec(e.code)?.[1];
+    if (!n || phase !== 'answer' || e.shiftKey) return;
+    const k = n - 1;
+    const { type } = cur.q;
+    let v;
+    if (type === 'tf') v = [true, false][k];
+    else if (type === 'bug') v = k < (t.x(cur.q.lines) || []).length ? k : undefined;
+    else if (type !== 'order') v = k < (t.x(cur.q.options) || []).length ? k : undefined;
+    if (v === undefined) return;
+    e.preventDefault();
+    sound.tap();
+    setAnswer(v);
+  };
+
   if (phase === 'results' && result) {
     const nextUnitIdx = unit ? getTrack(params.trackId).units.indexOf(unit) + 1 : -1;
     const nextUnit = unit && result.passed ? getTrack(params.trackId).units[nextUnitIdx] : null;
@@ -384,7 +429,7 @@ export default function Quiz({ params }) {
   return (
     <main className="screen quiz">
       <div className="quiz-top">
-        <button className="icon-btn glass" onClick={confirmQuit} aria-label={t('close')}>
+        <button className="icon-btn glass" onClick={() => confirmQuit()} aria-label={t('close')}>
           <X size={20} />
         </button>
         <div className="quiz-bar" role="progressbar" aria-valuemin={0} aria-valuemax={session.length} aria-valuenow={idx + (locked ? 1 : 0)}>
@@ -405,6 +450,18 @@ export default function Quiz({ params }) {
       </AnimatePresence>
 
       <div className="q-foot">
+        {desk && !locked && (
+          <p className="kbd-hint" aria-hidden="true">
+            {cur.q.type !== 'order' && (
+              <span>
+                <kbd>1</kbd>–<kbd>{{ tf: 2, bug: Math.min(9, (t.x(cur.q.lines) || []).length) }[cur.q.type] || (t.x(cur.q.options) || []).length}</kbd> {t('deskKeyPick')}
+              </span>
+            )}
+            <span>
+              <kbd>Enter</kbd> {t('deskKeyCheck')}
+            </span>
+          </p>
+        )}
         {!locked && (
           <button className="btn btn-primary btn-lg btn-block" disabled={!answered} onClick={check}>
             {t('check')}

@@ -10,3 +10,7 @@ dist-single/
 android/
 *.apk
 *.aab
+
+# Desktop build output
+desktop/app/
+desktop/out/

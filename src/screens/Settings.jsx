@@ -7,6 +7,7 @@ import Logo from '../components/Logo.jsx';
 import { requestNotifPermission } from '../lib/reminder.js';
 import { sound } from '../lib/sound.js';
 import { haptic } from '../lib/haptics.js';
+import useIsDesktop from '../lib/useIsDesktop.js';
 
 function Row({ icon, label, sub, children, htmlFor }) {
   return (
@@ -25,6 +26,7 @@ export default function Settings() {
   const { t, settings, setSettings, logout, resetProgress } = useApp();
   const ui = useUI();
   const nav = useNav();
+  const desk = useIsDesktop(); // computers have no vibration motor
 
   const toggleReminder = async (on) => {
     setSettings({ reminder: on });
@@ -128,7 +130,7 @@ export default function Settings() {
             />
           </Row>
         )}
-        <Row icon={<Vibrate size={19} />} label={t('haptics')}>
+        {!desk && <Row icon={<Vibrate size={19} />} label={t('haptics')}>
           <Toggle
             checked={settings.haptics}
             onChange={(v) => {
@@ -137,7 +139,7 @@ export default function Settings() {
             }}
             label={t('haptics')}
           />
-        </Row>
+        </Row>}
       </section>
 
       <h2 className="set-group">{t('account')}</h2>

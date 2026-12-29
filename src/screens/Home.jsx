@@ -136,7 +136,7 @@ export default function Home({ reminder }) {
           {t('seeAll')} <ArrowRight size={14} className="flip-rtl" />
         </button>
       </motion.div>
-      <motion.section {...fade(7)}>
+      <motion.section className="cont-sec" {...fade(7)}>
         {lastUnit ? (
           <button className="continue card" onClick={open(() => nav.push('unit', { trackId: last.trackId, unitId: last.unitId }))}>
             <span className="unit-ic">

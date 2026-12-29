@@ -51,6 +51,9 @@ export function trackProgress(track, progress) {
   if (!track.units.length) return 0;
   return track.units.reduce((s, u) => s + unitProgress(u, progress), 0) / track.units.length;
 }
+// a track counts as started once a lesson, a quiz attempt or a challenge was done in it
+export const startedTracks = (progress) =>
+  TRACK_LIST.filter((tr) => tr.units.some((u) => progress?.quiz?.[u.id] || progress?.challenges?.[u.id] || (u.lessons || []).some((l) => progress?.lessons?.[l.id])));
 export function levelProgress(track, levelId, progress) {
   const us = track.units.filter((u) => u.level === levelId);
   if (!us.length) return 0;

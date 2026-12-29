@@ -26,6 +26,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(ProgressFilePlugin.class);
         super.onCreate(savedInstanceState);
         if (getBridge() != null) {
             videoClient = new FullscreenVideoClient(getBridge());

@@ -1,11 +1,48 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Eye, EyeOff, Languages as LangIcon, Lock, LogIn, ShieldCheck, User, UserPlus, AtSign } from 'lucide-react';
+import { BarChart3, Eye, EyeOff, Languages as LangIcon, Lock, LogIn, ListChecks, Map, ShieldCheck, User, UserPlus, AtSign } from 'lucide-react';
 import { useApp } from '../store.jsx';
 import Logo from '../components/Logo.jsx';
 import Avatar from '../components/Avatar.jsx';
 import { sound } from '../lib/sound.js';
 import { haptic } from '../lib/haptics.js';
+import useIsDesktop from '../lib/useIsDesktop.js';
+import { CodeWindowIllustration } from '../components/Illustrations.jsx';
+
+function AuthSide() {
+  const { t } = useApp();
+  const points = [
+    { icon: Map, k: 'deskAuth1' },
+    { icon: ListChecks, k: 'deskAuth2' },
+    { icon: BarChart3, k: 'deskAuth3' },
+  ];
+  return (
+    <aside className="auth-side">
+      <div className="brand">
+        <Logo size={44} />
+        <div className="brand-name sm">
+          Skill<span>Forge</span>
+        </div>
+      </div>
+      <div className="as-mid">
+        <div className="as-art">
+          <CodeWindowIllustration />
+        </div>
+        <h2>{t('tagline')}</h2>
+        <ul>
+          {points.map((p) => (
+            <li key={p.k}>
+              <span>
+                <p.icon size={19} />
+              </span>
+              {t(p.k)}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </aside>
+  );
+}
 
 function Field({ icon, label, error, type = 'text', value, onChange, autoComplete, id, toggle }) {
   const [show, setShow] = useState(false);
@@ -45,6 +82,7 @@ function Field({ icon, label, error, type = 'text', value, onChange, autoComplet
 
 export default function Auth() {
   const { t, users, register, login, lang, setSettings } = useApp();
+  const desk = useIsDesktop();
   const [mode, setMode] = useState(users.length ? 'login' : 'register');
   const [name, setName] = useState('');
   const [username, setUsername] = useState('');
@@ -91,6 +129,7 @@ export default function Auth() {
 
   return (
     <main className="screen auth">
+      {desk && <AuthSide />}
       <div className="auth-top">
         <div className="brand">
           <Logo size={44} />

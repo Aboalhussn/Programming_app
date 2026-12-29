@@ -7,6 +7,7 @@ import { setSoundPrefs } from './lib/sound.js';
 import { setHapticsEnabled } from './lib/haptics.js';
 import { makeT } from './i18n.js';
 import { getTrack, getUnit } from './lib/tracks.js';
+import { mergeProgress, saveImages, xpByOf } from './lib/transfer.js';
 
 export const DEFAULT_SETTINGS = {
   lang: 'en',
@@ -164,14 +165,19 @@ export function AppProvider({ children }) {
   const award = (p, xp, label) => {
     if (!xp) return p;
     const day = dateKey();
+    const id = uidRef.current;
+    const xpBy = xpByOf(p, id);
     return {
       ...p,
+      xpBy: { ...xpBy, [id]: { ...xpBy[id], [day]: (xpBy[id]?.[day] || 0) + xp } },
       totalXp: (p.totalXp || 0) + xp,
       xpLog: { ...p.xpLog, [day]: (p.xpLog?.[day] || 0) + xp },
       activity: [{ ts: Date.now(), xp, label }, ...(p.activity || [])].slice(0, 60),
     };
   };
 
+  const uidRef = useRef(uid);
+  uidRef.current = uid;
   const progressRef = useRef(progress);
   progressRef.current = progress;
 
@@ -262,6 +268,15 @@ export function AppProvider({ children }) {
     commit({ ...p, gallery: (p.gallery || []).filter((g) => g.key !== key) });
   }, []);
 
+  // add the progress from a file made on another device (nothing already here is lost)
+  const importProgress = useCallback(
+    async (data) => {
+      await saveImages(mergeProgress(progressRef.current, data, uid).images);
+      commit(mergeProgress(progressRef.current, data, uid).progress);
+    },
+    [uid],
+  );
+
   const resetProgress = useCallback(async () => {
     if (!uid) return;
     await deletePrefix(`${uid}:g:`);
@@ -315,6 +330,7 @@ export function AppProvider({ children }) {
     submitChallenge,
     deleteGalleryItem,
     resetProgress,
+    importProgress,
     setAvatarPhoto,
     setAvatarPreset,
     getTrack,

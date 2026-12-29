@@ -224,7 +224,13 @@ export function NavProvider({ initial = 'home', children }) {
     guardRef.current = fn;
   }, []);
 
+  // run `go` (a jump to another screen) unless a guard, e.g. a quiz in progress, asks first and the user stays
+  const leave = useCallback((go) => {
+    if (guardRef.current && stackRef.current.length > 1) guardRef.current(go);
+    else go();
+  }, []);
+
   const top = stack[stack.length - 1];
-  const value = { stack, top, dir, push, replace, back, forceBack, tab, reset, setGuard, scrollMem: scrollMem.current, depth: stack.length };
+  const value = { stack, top, dir, push, replace, back, forceBack, tab, reset, setGuard, leave, scrollMem: scrollMem.current, depth: stack.length };
   return <NavCtx.Provider value={value}>{children}</NavCtx.Provider>;
 }

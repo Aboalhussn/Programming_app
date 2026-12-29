@@ -3675,3 +3675,60 @@ html[lang='ar'] .blabel {
   color: var(--muted);
   text-align: center;
 }
+
+/* ===================== folding cards + progress transfer ===================== */
+.screen section.card.fold {
+  padding: 0;
+  overflow: hidden;
+}
+.fold-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 0 16px;
+  text-align: start;
+}
+.fold-head h2 {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 800;
+}
+.fold-ic {
+  display: grid;
+  color: var(--primary);
+}
+.fold-count {
+  min-width: 28px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: var(--card-2);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+.fold-chev {
+  color: var(--muted);
+  transition: transform 0.18s ease;
+}
+.fold.open .fold-chev {
+  transform: rotate(180deg);
+}
+.fold-body {
+  padding: 4px 16px 16px;
+}
+.xfer-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.xfer-title svg {
+  color: var(--primary);
+}
+.xfer-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}

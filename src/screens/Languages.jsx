@@ -9,12 +9,14 @@ import { CodeWindowIllustration, PipelineIllustration } from '../components/Illu
 import { LANGS, PROG_LANGS, DEVOPS_LIST, DEVOPS_TOOLS, trackProgress, getTrack } from '../lib/tracks.js';
 import { sound } from '../lib/sound.js';
 import { haptic } from '../lib/haptics.js';
+import useIsDesktop from '../lib/useIsDesktop.js';
 
 // Picker for a section: 'programming' (languages) or 'devops' (Linux, Docker, Kubernetes, OpenShift)
 export default function Languages({ params }) {
   const section = params?.section || 'programming';
   const { t, lang, progress } = useApp();
   const nav = useNav();
+  const desk = useIsDesktop();
   const devops = section === 'devops';
   const ALL = devops ? DEVOPS_LIST : LANGS;
   const ACTIVE = devops ? DEVOPS_TOOLS : PROG_LANGS;
@@ -83,7 +85,7 @@ export default function Languages({ params }) {
               <span className="lt-name" dir={lang === 'ar' && l.nameAr ? 'rtl' : 'ltr'}>
                 {(lang === 'ar' && l.nameAr) || l.name}
               </span>
-              {devops && <span className="lt-desc">{t.x(l.desc)}</span>}
+              {(devops || desk) && <span className="lt-desc">{t.x(l.desc)}</span>}
               {!active && <span className="soon-badge">{t('soon')}</span>}
             </motion.button>
           );

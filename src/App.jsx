@@ -4,6 +4,8 @@ import { AppProvider, useApp } from './store.jsx';
 import { NavProvider, useNav, TABS } from './components/Nav.jsx';
 import { UIProvider } from './components/Overlay.jsx';
 import BottomBar from './components/BottomBar.jsx';
+import SideNav from './components/SideNav.jsx';
+import useIsDesktop from './lib/useIsDesktop.js';
 import { BgShapes } from './components/Illustrations.jsx';
 import Splash from './screens/Splash.jsx';
 import Auth from './screens/Auth.jsx';
@@ -66,7 +68,10 @@ function Main() {
   const reminder = useReminder();
   const S = SCREENS[nav.top.name] || Home;
   const isTab = TABS.includes(nav.top.name);
+  const desk = useIsDesktop();
   return (
+    <>
+    {desk && <SideNav />}
     <div className="app-shell">
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
@@ -80,8 +85,9 @@ function Main() {
           <S params={nav.top.params} reminder={reminder} />
         </motion.div>
       </AnimatePresence>
-      {isTab && <BottomBar />}
+      {isTab && !desk && <BottomBar />}
     </div>
+    </>
   );
 }
 

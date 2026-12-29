@@ -5,7 +5,7 @@ import { useNav } from './Nav.jsx';
 import { sound } from '../lib/sound.js';
 import { haptic } from '../lib/haptics.js';
 
-const ITEMS = [
+export const ITEMS = [
   { id: 'home', icon: Home, label: 'tabHome' },
   { id: 'paths', icon: Map, label: 'tabPaths' },
   { id: 'quizzes', icon: Sparkles, label: 'tabQuizzes', featured: true },

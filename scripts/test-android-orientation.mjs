@@ -46,5 +46,17 @@ console.log('request:', await full()); await wait(4000);
 s = await size(); check('full screen works a second time', !portrait(s) && s[2], s);
 await js('document.getElementById("tv").contentDocument.exitFullscreen()'); await wait(4000);
 s = await size(); check('exit button returns to portrait', portrait(s) && !s[2], s);
+
+// Progress file: "save as" screen writes the file, share sheet opens
+await js(`window.__r='waiting';Capacitor.Plugins.ProgressFile.save({name:'SkillForge-test.json',text:'{"ok":"سلام"}'}).then(r=>window.__r=r.done,e=>window.__r=String(e));0`);
+await wait(6000);
+sh('adb shell uiautomator dump /sdcard/ui.xml');
+const btn = sh('adb shell cat /sdcard/ui.xml').match(/text="SAVE"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/i);
+if (btn) sh(`adb shell input tap ${(+btn[1] + +btn[3]) / 2} ${(+btn[2] + +btn[4]) / 2}`);
+await wait(4000);
+check('progress file is saved', (await js('window.__r')) === true && /سلام/.test(sh('adb shell "cat /sdcard/Download/SkillForge-test.json || true"')), String(await js('window.__r')));
+await js(`window.__r='waiting';Capacitor.Plugins.ProgressFile.share({name:'SkillForge-test.json',text:'{}'}).then(r=>window.__r=r.done,e=>window.__r=String(e));0`);
+await wait(4000);
+check('share sheet opens', (await js('window.__r')) === true && /chooser|intentresolver/i.test(sh('adb shell dumpsys window | grep mCurrentFocus')));
 ws.close();
 process.exit(failed ? 1 : 0);

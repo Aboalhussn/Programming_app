@@ -2,6 +2,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import './styles.css';
+import './desktop.css';
 import { initAudioUnlock } from './lib/sound.js';
 import { inIframe, isNative } from './lib/env.js';
 

@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion';
-import { BookOpen, Crown, Flame, Footprints, Gem, Image as ImageIcon, Medal, Mountain, Rocket, Sparkles, Star, Trophy, Zap } from 'lucide-react';
+import { BookOpen, Crown, Flame, Footprints, Gem, Image as ImageIcon, Map as MapIcon, Medal, Mountain, Rocket, Sparkles, Star, Trophy, Zap } from 'lucide-react';
 import { useApp } from '../store.jsx';
-import { Screen } from '../components/UI.jsx';
+import { Empty, Screen } from '../components/UI.jsx';
+import Fold from '../components/Fold.jsx';
 import { Bar } from '../components/ProgressRing.jsx';
-import { TRACK_LIST, levelProgress, trackProgress, unitStatuses } from '../lib/tracks.js';
+import { TRACK_LIST, levelProgress, startedTracks, trackProgress, unitStatuses } from '../lib/tracks.js';
 import { addDays, dateKey, longestStreak } from '../lib/dates.js';
 
 export function computeBadges(progress, streak) {
@@ -43,6 +44,7 @@ export default function Progress() {
   // Arabic short weekday names are full words ("الأربعاء") and collide on narrow phones: use narrow letters for the calendar header
   const fmtHead = lang === 'ar' ? new Intl.DateTimeFormat('ar', { weekday: 'narrow' }) : fmtDay;
   const wd = [...Array(7)].map((_, i) => fmtHead.format(addDays(start, i)));
+  const started = startedTracks(progress);
   const badges = computeBadges(progress, streak);
   const stats = [
     { icon: Sparkles, label: t('totalXp'), v: progress.totalXp },
@@ -102,9 +104,9 @@ export default function Progress() {
         </div>
       </section>
 
-      <section className="card">
-        <h2 className="sec-title">{t('perTrack')}</h2>
-        {TRACK_LIST.map((tr) => (
+      <Fold icon={<MapIcon size={19} />} title={t('perTrack')} count={started.length}>
+        {!started.length && <Empty icon={<MapIcon size={26} />} text={t('noStarted')} />}
+        {started.map((tr) => (
           <div key={tr.id} className="tp">
             <div className="tp-head">
               <strong>{t.x(tr.title)}</strong>
@@ -121,7 +123,7 @@ export default function Progress() {
             </div>
           </div>
         ))}
-      </section>
+      </Fold>
 
       <section className="card">
         <h2 className="sec-title">

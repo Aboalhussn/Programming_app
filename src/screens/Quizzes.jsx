@@ -6,16 +6,53 @@ import { Empty, Screen } from '../components/UI.jsx';
 import Icon from '../components/Icon.jsx';
 import { TRACK_LIST, questionsOf, unitStatuses } from '../lib/tracks.js';
 import { sound } from '../lib/sound.js';
+import useIsDesktop from '../lib/useIsDesktop.js';
 
 export default function Quizzes() {
   const { t, progress } = useApp();
   const nav = useNav();
+  const desk = useIsDesktop();
   const anyPassed = Object.values(progress.quiz || {}).some((q) => q.passed);
   const mistakes = (progress.mistakes || []).length;
   const go = (p) => () => {
     sound.tap();
     nav.push('quiz', p);
   };
+  const groups = TRACK_LIST.map((tr) => {
+    const st = unitStatuses(tr, progress);
+    const open = tr.units.filter((u, i) => st[i] !== 'locked' && questionsOf(u).length);
+    return (
+      <section key={tr.id} className="qgroup">
+        <h3 className="label-sm">{t.x(tr.title)}</h3>
+        {open.length ? (
+          <ul className="qlist">
+            {open.map((u) => {
+              const q = progress.quiz[u.id];
+              return (
+                <li key={u.id}>
+                  <button className="qrow card" onClick={go({ mode: 'unit', trackId: tr.id, unitId: u.id })}>
+                    <span className="unit-ic sm">
+                      <Icon name={u.icon} size={20} />
+                    </span>
+                    <span className="qr-body">
+                      <strong>{t.x(u.title)}</strong>
+                      <span className="muted sm">
+                        {t('qCount', { n: questionsOf(u).length })} · {t.x(tr.levels.find((l) => l.id === u.level)?.title)}
+                      </span>
+                    </span>
+                    {q ? <span className={'tag ' + (q.passed ? 'ok' : 'warn')}>{q.best}%</span> : <span className="tag primary">{t('start')}</span>}
+                    <ArrowRight size={16} className="flip-rtl muted" />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <Empty icon={<Sparkles size={24} />} text={t('noUnlocked')} />
+        )}
+      </section>
+    );
+  });
   return (
     <Screen withBar className="quizzes">
       <header className="page-head">
@@ -42,41 +79,7 @@ export default function Quizzes() {
       <div className="sec-head">
         <h2>{t('unitQuizzes')}</h2>
       </div>
-      {TRACK_LIST.map((tr) => {
-        const st = unitStatuses(tr, progress);
-        const open = tr.units.filter((u, i) => st[i] !== 'locked' && questionsOf(u).length);
-        return (
-          <section key={tr.id} className="qgroup">
-            <h3 className="label-sm">{t.x(tr.title)}</h3>
-            {open.length ? (
-              <ul className="qlist">
-                {open.map((u) => {
-                  const q = progress.quiz[u.id];
-                  return (
-                    <li key={u.id}>
-                      <button className="qrow card" onClick={go({ mode: 'unit', trackId: tr.id, unitId: u.id })}>
-                        <span className="unit-ic sm">
-                          <Icon name={u.icon} size={20} />
-                        </span>
-                        <span className="qr-body">
-                          <strong>{t.x(u.title)}</strong>
-                          <span className="muted sm">
-                            {t('qCount', { n: questionsOf(u).length })} · {t.x(tr.levels.find((l) => l.id === u.level)?.title)}
-                          </span>
-                        </span>
-                        {q ? <span className={'tag ' + (q.passed ? 'ok' : 'warn')}>{q.best}%</span> : <span className="tag primary">{t('start')}</span>}
-                        <ArrowRight size={16} className="flip-rtl muted" />
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <Empty icon={<Sparkles size={24} />} text={t('noUnlocked')} />
-            )}
-          </section>
-        );
-      })}
+      {desk ? <div className="qgroups">{groups}</div> : groups}
     </Screen>
   );
 }

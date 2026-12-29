@@ -12,6 +12,7 @@ import { LaptopIllustration, PenIllustration } from '../components/Illustrations
 import { getTrack, langOf, questionsOf, trackProgress, unitStatuses } from '../lib/tracks.js';
 import { sound } from '../lib/sound.js';
 import { haptic } from '../lib/haptics.js';
+import useIsDesktop from '../lib/useIsDesktop.js';
 
 const TABS = [
   { id: 'path', icon: Layers, label: 'tabPath' },
@@ -34,6 +35,7 @@ export default function TrackPath({ params }) {
   const { t, progress } = useApp();
   const nav = useNav();
   const ui = useUI();
+  const desk = useIsDesktop();
   const track = getTrack(params.trackId);
   const statuses = unitStatuses(track, progress);
   const [memKey] = useState(nav.top.key + ':tab');
@@ -56,6 +58,7 @@ export default function TrackPath({ params }) {
   }, []);
 
   if (!track) return null;
+  const currentUnit = track.units[statuses.indexOf('current')];
 
   const guard = (s, fn) => {
     if (s === 'locked') {
@@ -86,6 +89,11 @@ export default function TrackPath({ params }) {
             {doneCount}/{track.units.length} · {Math.round(pct * 100)}%
           </span>
         </div>
+        {desk && currentUnit && (
+          <button className="btn btn-primary btn-block th-cta" onClick={() => (sound.tap(), nav.push('unit', { trackId: track.id, unitId: currentUnit.id }))}>
+            <Play size={16} fill="currentColor" className="flip-rtl" /> {pct > 0 ? t('continue') : t('start')}
+          </button>
+        )}
       </motion.header>
 
       <div className="seg track-tabs" role="tablist">

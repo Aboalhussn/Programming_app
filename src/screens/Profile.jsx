@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { pushBackHandler } from '../lib/backstack.js';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookOpen, Camera, ChevronRight, Flame, Image as ImageIcon, Pencil, Settings, Sparkles, Trash2, Trophy, X } from 'lucide-react';
+import { BookOpen, Camera, ChevronRight, Flame, Image as ImageIcon, Map as MapIcon, Pencil, Settings, Sparkles, Trash2, Trophy, X } from 'lucide-react';
 import { useApp } from '../store.jsx';
 import { useNav } from '../components/Nav.jsx';
 import { useUI } from '../components/Overlay.jsx';
 import { Empty, Screen } from '../components/UI.jsx';
+import Fold from '../components/Fold.jsx';
+import Transfer from '../components/Transfer.jsx';
 import Avatar, { AVATAR_PRESETS, PresetAvatar, useImageURL } from '../components/Avatar.jsx';
 import ProgressRing from '../components/ProgressRing.jsx';
-import { TRACK_LIST, getUnit, trackProgress } from '../lib/tracks.js';
+import { getUnit, startedTracks, trackProgress } from '../lib/tracks.js';
 import { compressImage } from '../lib/db.js';
 import { sound } from '../lib/sound.js';
 
@@ -115,6 +117,7 @@ export default function Profile() {
   const ui = useUI();
   const [edit, setEdit] = useState(false);
   const [view, setView] = useState(null);
+  const started = startedTracks(progress);
   const since = new Intl.DateTimeFormat(lang === 'ar' ? 'ar' : 'en', { month: 'long', year: 'numeric' }).format(new Date(user.createdAt || Date.now()));
   const stats = [
     { icon: Sparkles, v: progress.totalXp, l: t('totalXp') },
@@ -160,26 +163,26 @@ export default function Profile() {
           </div>
         ))}
       </div>
-      <section className="card">
-        <h2 className="sec-title">{t('perTrack')}</h2>
-        <div className="prof-tracks">
-          {TRACK_LIST.map((tr) => {
-            const p = trackProgress(tr, progress);
-            return (
-              <button key={tr.id} className="pt-item" onClick={() => (sound.tap(), nav.push('track', { trackId: tr.id }))}>
-                <ProgressRing value={p} size={58} stroke={6} label={`${Math.round(p * 100)}%`}>
-                  <span className="ring-txt">{Math.round(p * 100)}%</span>
-                </ProgressRing>
-                <strong>{t.x(tr.title)}</strong>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-      <section className="card">
-        <h2 className="sec-title">
-          {t('gallery')} <span className="muted sm">{(progress.gallery || []).length}</span>
-        </h2>
+      <Fold icon={<MapIcon size={19} />} title={t('perTrack')} count={started.length}>
+        {started.length ? (
+          <div className="prof-tracks">
+            {started.map((tr) => {
+              const p = trackProgress(tr, progress);
+              return (
+                <button key={tr.id} className="pt-item" onClick={() => (sound.tap(), nav.push('track', { trackId: tr.id }))}>
+                  <ProgressRing value={p} size={58} stroke={6} label={`${Math.round(p * 100)}%`}>
+                    <span className="ring-txt">{Math.round(p * 100)}%</span>
+                  </ProgressRing>
+                  <strong>{t.x(tr.title)}</strong>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <Empty icon={<MapIcon size={26} />} text={t('noStarted')} />
+        )}
+      </Fold>
+      <Fold icon={<ImageIcon size={19} />} title={t('gallery')} count={(progress.gallery || []).length}>
         {(progress.gallery || []).length ? (
           <div className="gallery">
             {progress.gallery.map((g) => (
@@ -189,7 +192,8 @@ export default function Profile() {
         ) : (
           <Empty icon={<ImageIcon size={26} />} text={t('galleryEmpty')} />
         )}
-      </section>
+      </Fold>
+      <Transfer />
       <button className="row-link card" onClick={() => (sound.tap(), nav.push('settings'))}>
         <Settings size={20} /> <span>{t('settings')}</span> <ChevronRight size={18} className="flip-rtl muted" />
       </button>

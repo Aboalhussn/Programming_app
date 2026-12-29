@@ -16,4 +16,5 @@ if (!xml.includes('android:screenOrientation=')) {
 }
 if (!xml.includes('android:screenOrientation="portrait"')) throw new Error('could not lock orientation');
 copyFileSync('native/android-src/MainActivity.java', activity);
+copyFileSync('native/android-src/ProgressFilePlugin.java', activity.replace('MainActivity', 'ProgressFilePlugin'));
 console.log('Android patched: portrait lock + landscape full-screen video');

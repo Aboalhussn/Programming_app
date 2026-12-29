@@ -22,15 +22,14 @@ export default function Challenge({ params }) {
   const [blob, setBlob] = useState(null);
   const [url, setUrl] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [dragging, setDragging] = useState(false);
   const fileRef = useRef(null);
 
   useEffect(() => () => url && URL.revokeObjectURL(url), [url]);
   if (!c) return null;
   const allTicked = checked.length > 0 && checked.every(Boolean);
 
-  const onFile = async (e) => {
-    const f = e.target.files?.[0];
-    e.target.value = '';
+  const takeFile = async (f) => {
     if (!f) return;
     setBusy(true);
     try {
@@ -41,6 +40,17 @@ export default function Challenge({ params }) {
       ui.toast(t('needImage'), 'error');
     }
     setBusy(false);
+  };
+  const onFile = (e) => {
+    const f = e.target.files?.[0];
+    e.target.value = '';
+    takeFile(f);
+  };
+  // desktop: drop an image from the file explorer
+  const onDrop = (e) => {
+    e.preventDefault();
+    setDragging(false);
+    if (!busy) takeFile(e.dataTransfer.files?.[0]);
   };
 
   const submit = async () => {
@@ -75,7 +85,7 @@ export default function Challenge({ params }) {
       <section className="upload">
         <h2 className="sec-title">{t('uploadImage')}</h2>
         <input ref={fileRef} type="file" accept="image/*" onChange={onFile} hidden id="ch-file" />
-        <button className={'dropzone card' + (url ? ' has' : '')} onClick={() => fileRef.current?.click()} disabled={busy} aria-describedby="ch-hint">
+        <button className={'dropzone card' + (url ? ' has' : '') + (dragging ? ' drag' : '')} onClick={() => fileRef.current?.click()} onDragOver={(e) => (e.preventDefault(), setDragging(true))} onDragLeave={() => setDragging(false)} onDrop={onDrop} disabled={busy} aria-describedby="ch-hint">
           {url ? (
             <img src={url} alt="" />
           ) : (

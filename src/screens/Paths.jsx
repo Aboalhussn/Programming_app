@@ -7,6 +7,7 @@ import ProgressRing, { Bar } from '../components/ProgressRing.jsx';
 import LangLogo from '../components/LangLogo.jsx';
 import { LANGS, PROG_LANGS, DEVOPS_TOOLS, TRACK_MAP, levelProgress, trackProgress, unitStatuses } from '../lib/tracks.js';
 import { sound } from '../lib/sound.js';
+import useIsDesktop from '../lib/useIsDesktop.js';
 
 // languages listed but without a track yet (none today: all 7 are active) — the section is hidden when empty
 const SOON_LANGS = LANGS.filter((l) => !PROG_LANGS.includes(l));
@@ -51,6 +52,7 @@ function TrackBlock({ track, onOpen, accent, icon, title, sub, i }) {
 export default function Paths() {
   const { t, lang } = useApp();
   const nav = useNav();
+  const desk = useIsDesktop(); // desktop: cards sit in a grid under section headings
   const go = (fn) => () => {
     sound.tap();
     fn();
@@ -62,6 +64,7 @@ export default function Paths() {
         <p className="muted">{t('pathsSub')}</p>
       </header>
       <TrackBlock i={0} track={TRACK_MAP.uiux} accent="blue" icon={<PenTool size={24} />} title={t('uiuxCardTitle')} sub={t.x(TRACK_MAP.uiux.subtitle) || t('fromBeginnerPro')} onOpen={go(() => nav.push('track', { trackId: 'uiux' }))} />
+      {desk && <h2 className="desk-group">{t('progCardTitle')}</h2>}
       {PROG_LANGS.map((l, i) => (
         <TrackBlock
           key={l.id}
@@ -69,11 +72,12 @@ export default function Paths() {
           track={TRACK_MAP[l.id]}
           accent="logo"
           icon={<LangLogo lang={l} size={30} />}
-          title={t('progCardTitle') + ' · ' + ((lang === 'ar' && l.nameAr) || l.name)}
+          title={(desk ? '' : t('progCardTitle') + ' · ') + ((lang === 'ar' && l.nameAr) || l.name)}
           sub={t.x(TRACK_MAP[l.id].subtitle) || t('fromBeginnerPro')}
           onOpen={go(() => nav.push('track', { trackId: l.id }))}
         />
       ))}
+      {desk && <h2 className="desk-group">{t('devopsCardTitle')}</h2>}
       {DEVOPS_TOOLS.map((l, i) => (
         <TrackBlock
           key={l.id}
@@ -81,7 +85,7 @@ export default function Paths() {
           track={TRACK_MAP[l.id]}
           accent="logo"
           icon={<LangLogo lang={l} size={30} />}
-          title={t('devopsCardTitle') + ' · ' + ((lang === 'ar' && l.nameAr) || l.name)}
+          title={(desk ? '' : t('devopsCardTitle') + ' · ') + ((lang === 'ar' && l.nameAr) || l.name)}
           sub={t.x(TRACK_MAP[l.id].subtitle) || t('fromBeginnerPro')}
           onOpen={go(() => nav.push('track', { trackId: l.id }))}
         />
