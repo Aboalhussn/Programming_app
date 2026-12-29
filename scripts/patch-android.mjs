@@ -1,5 +1,5 @@
 // Applies our native changes to the generated android/ folder (run after `npx cap add android`).
-// - app locked to portrait  - full-screen video opens in landscape (native/android/MainActivity.java)
+// - app locked to portrait  - full-screen video opens in landscape (native/android-src/MainActivity.java)
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const manifest = 'android/app/src/main/AndroidManifest.xml';
@@ -15,5 +15,5 @@ if (!xml.includes('android:screenOrientation=')) {
   writeFileSync(manifest, xml);
 }
 if (!xml.includes('android:screenOrientation="portrait"')) throw new Error('could not lock orientation');
-copyFileSync('native/android/MainActivity.java', activity);
+copyFileSync('native/android-src/MainActivity.java', activity);
 console.log('Android patched: portrait lock + landscape full-screen video');
