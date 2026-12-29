@@ -3,6 +3,7 @@ package com.mrhabzbz.skillforge;
 import android.content.pm.ActivityInfo;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.WebChromeClient;
@@ -21,12 +22,25 @@ import com.getcapacitor.BridgeWebChromeClient;
  */
 public class MainActivity extends BridgeActivity {
 
+    private FullscreenVideoClient videoClient;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         if (getBridge() != null) {
-            getBridge().getWebView().setWebChromeClient(new FullscreenVideoClient(getBridge()));
+            videoClient = new FullscreenVideoClient(getBridge());
+            getBridge().getWebView().setWebChromeClient(videoClient);
         }
+    }
+
+    // The full-screen web view can swallow the back key before the back dispatcher sees it, so catch it first.
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        if (event.getKeyCode() == KeyEvent.KEYCODE_BACK && videoClient != null && videoClient.isOpen()) {
+            if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) videoClient.onHideCustomView();
+            return true;
+        }
+        return super.dispatchKeyEvent(event);
     }
 
     private class FullscreenVideoClient extends BridgeWebChromeClient {
@@ -37,6 +51,10 @@ public class MainActivity extends BridgeActivity {
 
         FullscreenVideoClient(Bridge bridge) {
             super(bridge);
+        }
+
+        boolean isOpen() {
+            return holder != null;
         }
 
         // Capacitor's own version closes full screen immediately, so super is not called on purpose.

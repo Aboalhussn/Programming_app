@@ -25,6 +25,8 @@ const rotate = (n) => sh(`adb shell settings put system user_rotation ${n}`);
 const shot = (n) => sh(`adb exec-out screencap -p > shot-${n}.png`);
 
 sh('adb shell settings put system accelerometer_rotation 0');
+// Android's one-time "Viewing full screen" tip would take the first back press
+sh('adb shell settings put secure immersive_mode_confirmations confirmed');
 let s = await size(); check('starts in portrait', portrait(s), s);
 rotate(1); await wait(3000);
 s = await size(); check('phone turned sideways: app stays portrait', portrait(s), s); shot('app-sideways');
@@ -36,6 +38,7 @@ const full = () => js(`document.getElementById('tv').contentDocument.body.reques
 console.log('request:', await full()); await wait(4000);
 s = await size(); check('full-screen video is landscape', !portrait(s) && s[2], s); shot('video-fullscreen');
 const url = await js('location.href');
+console.log(sh('adb shell dumpsys window | grep mCurrentFocus').trim());
 sh('adb shell input keyevent 4'); await wait(4000);
 s = await size(); check('back button leaves full screen, portrait again', portrait(s) && !s[2], s); shot('after-back');
 check('same screen, app not restarted', (await js('window.__mark')) === 1 && (await js('location.href')) === url);
